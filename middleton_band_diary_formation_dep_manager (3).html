@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Middleton Band — Diary, Formation & Dep Manager</title>
+  <script src="https://cdn.tailwindcss.com" onerror="window.__twFailed=true"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mb-black: #000000;
+      --mb-surface: #09090b;
+      --mb-gold: #d4c918;
+      --mb-amber: #eab308;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #09090b;
+    }
+    .seat-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .seat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.16);
+    }
+    .tab-btn.active {
+      background-color: #eab308;
+      color: #000000;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.28);
+    }
+    .stage-arc {
+      background: radial-gradient(ellipse at top, #18181b 0%, #000000 100%);
+    }
+    .gold-gradient-banner {
+      background: linear-gradient(135deg, #000000 0%, #09090b 55%, #18181b 100%);
+    }
+    .cal-day-btn {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+    .cal-day-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+    }
+    .mb-logo-text {
+      color: #d4c918;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Reusable SVG Kneeling Archer Emblem Definition (Hidden Reference) -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <g id="middleton-archer-emblem">
+        <!-- Bow stave -->
+        <path d="M56 12C76 26 78 66 54 88" stroke="#d4c918" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+        <!-- Bowstring -->
+        <path d="M56 12L34 50L54 88" stroke="#d4c918" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Kneeling Archer Helmet & Head -->
+        <path d="M29 22C34 18 41 19 44 24L45 31H39V27H35V31H30L28 27Z" fill="#d4c918"/>
+        <!-- Torso & Shoulders -->
+        <path d="M24 44C26 36 33 33 41 34C46 35 49 38 49 43L46 58H29L24 44Z" fill="#d4c918"/>
+        <!-- Left Arm Drawing Bow -->
+        <path d="M39 38L57 45L55 49L37 42Z" fill="#d4c918"/>
+        <!-- Right Arm Pulling Bowstring -->
+        <path d="M29 39L35 49L31 51L25 41Z" fill="#d4c918"/>
+        <!-- Kneeling Legs -->
+        <path d="M29 57L14 67C11 69 11 73 14 75L26 78L34 65L44 65L51 82H62C64 82 65 84 63 85H46L39 70H26L33 58Z" fill="#d4c918"/>
+        <!-- Drawn Arrow -->
+        <line x1="33" y1="48" x2="77" y2="48" stroke="#d4c918" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="81,48 73,44.5 74.5,48 73,51.5" fill="#d4c918"/>
+        <path d="M33 48L28 45M33 48L28 51" stroke="#d4c918" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Top Navigation Header (Black & Gold Branding + Cropped Archer Emblem) -->
+  <header class="bg-black text-white border-b border-amber-500/35 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Cropped Archer Emblem -->
+          <div class="w-12 h-12 rounded-2xl bg-zinc-950 border-2 border-amber-400/80 flex items-center justify-center shadow-inner shrink-0 overflow-hidden" title="Middleton Band Archer Emblem">
+            <svg class="w-10 h-10" viewBox="8 8 80 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <use href="#middleton-archer-emblem" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-black tracking-wide leading-tight mb-logo-text">MIDDLETON BAND</h1>
+              <span id="portalModePill" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                Management Area
+              </span>
+            </div>
+            <p id="portalSubtitle" class="text-xs text-zinc-400">Events Diary, Availability Checker &amp; Dep Allocation &bull; <span class="font-bold mb-logo-text">REGISTERED CHARITY NO: 1175298</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Switcher + Management Tabs -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-zinc-900 p-1 border border-zinc-800">
+          <button type="button" id="portalBtnManager" onclick="requestPortalSwitch('manager')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-black shadow-sm">
+            Management Area
+          </button>
+          <button type="button" id="portalBtnMember" onclick="requestPortalSwitch('member')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-300 hover:text-white">
+            Member Area
+          </button>
+        </div>
+
+        <button type="button" id="managerPinSettingsBtn" onclick="openPinSettingsModal()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/30 text-xs font-bold transition">
+          PIN &amp; Member Link
+        </button>
+
+        <nav id="managerNavTabs" class="flex flex-wrap items-center gap-1.5 bg-zinc-900/95 p-1 rounded-xl border border-zinc-800">
+          <button type="button" id="tab-diary" onclick="switchTab('diary')" class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            1. Diary &amp; Events
+          </button>
+          <button type="button" id="tab-formation" onclick="switchTab('formation')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition">
+            2. Availability &amp; Checker
+          </button>
+          <button type="button" id="tab-jobs" onclick="switchTab('jobs')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition">
+            3. Formation &amp; Dep Allocation
+          </button>
+          <button type="button" id="tab-roster" onclick="switchTab('roster')" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-200 hover:bg-zinc-800 transition">
+            4. Positions, Roster &amp; Deps
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== MEMBER SELF-SERVICE AREA ==================== -->
+    <div id="memberPortalView" class="hidden space-y-6">
+      <!-- Black & Gold Member Hero Banner with Full Middleton Band Logo -->
+      <div class="gold-gradient-banner rounded-3xl border border-amber-500/40 shadow-xl p-5 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+          <!-- Full Middleton Band Logo Block (Archer + MIDDLETON / -BAND- / REGISTERED CHARITY NO: 1175298) -->
+          <div class="shrink-0 bg-black border-2 border-amber-400/75 rounded-2xl px-4 py-3 shadow-lg flex items-center gap-3.5">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" viewBox="8 8 80 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Middleton Band Archer Emblem">
+              <use href="#middleton-archer-emblem" />
+            </svg>
+            <div class="text-center sm:text-left select-none">
+              <div class="text-xl sm:text-2xl font-black tracking-wider leading-none mb-logo-text">MIDDLETON</div>
+              <div class="text-sm sm:text-base font-extrabold tracking-[0.2em] leading-tight mt-1 mb-logo-text">-BAND-</div>
+              <div class="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase mt-1 mb-logo-text">REGISTERED CHARITY NO: 1175298</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40">
+              Member Self-Service Portal
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">Diary, Holidays &amp; My Availability</h2>
+            <p class="text-xs sm:text-sm text-zinc-300 max-w-xl">
+              Select your name and seat below, enter an optional note (such as a holiday or shift), and tap <strong>any date on the monthly calendar</strong>—even before an event is booked—or update scheduled engagements directly.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="requestPortalSwitch('manager')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs sm:text-sm font-extrabold shadow-md transition">
+            Switch to Management Area
+          </button>
+        </div>
+      </div>
+
+      <!-- Member Identity & Quick Status Card -->
+      <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-5">
+            <label for="memberSeatSelect" class="block text-xs font-extrabold uppercase tracking-wider text-zinc-700 mb-1">1. Select Your Name / Seat</label>
+            <select id="memberSeatSelect" onchange="onMemberSeatChange(this.value)" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2.5 text-sm font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label for="memberNoteInput" class="block text-xs font-extrabold uppercase tracking-wider text-zinc-700 mb-1">2. Optional Note (Holiday, Shift, Late Arrival)</label>
+            <input type="text" id="memberNoteInput" placeholder="e.g. Away on family holiday" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div class="md:col-span-3">
+            <div id="memberSummaryBadge" class="p-2.5 rounded-xl bg-zinc-950 border border-amber-500/40 text-xs text-zinc-200 font-semibold text-center">
+              Choose your chair to begin
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-Event Holiday & Time-Away Monthly Calendar (Member Area) -->
+      <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-zinc-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-black mb-logo-text border border-amber-500/40">Holiday &amp; Time-Away Calendar</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-zinc-950">Mark Future Holidays &amp; Non-Event Dates</h3>
+            </div>
+            <p class="text-xs text-zinc-600 mt-1">
+              Choose a tap mode below and tap any date on the calendar—even dates with no rehearsal or gig scheduled yet—so Band Management knows when you are away.
+            </p>
+          </div>
+
+          <!-- Month Navigation -->
+          <div class="flex items-center gap-2 self-start lg:self-auto">
+            <button type="button" onclick="shiftMemberCalendarMonth(-1)" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-extrabold transition">&larr; Prev</button>
+            <span id="memberCalMonthTitle" class="px-3 py-1.5 rounded-xl bg-black mb-logo-text border border-amber-500/30 text-xs sm:text-sm font-extrabold min-w-[145px] text-center">Month Year</span>
+            <button type="button" onclick="shiftMemberCalendarMonth(1)" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-extrabold transition">Next &rarr;</button>
+            <button type="button" onclick="resetMemberCalendarToday()" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">Today</button>
+          </div>
+        </div>
+
+        <!-- Tap Action Mode Selector + Legend -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-extrabold text-zinc-700 mr-1">When I tap a date, mark as:</span>
+            <button type="button" id="memTapMode-away" onclick="setMemberTapMode('away')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition">
+              Away / Holiday
+            </button>
+            <button type="button" id="memTapMode-tentative" onclick="setMemberTapMode('tentative')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-700 border border-zinc-300 hover:bg-amber-50 transition">
+              Tentative
+            </button>
+            <button type="button" id="memTapMode-available" onclick="setMemberTapMode('available')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-700 border border-zinc-300 hover:bg-emerald-50 transition">
+              Clear / Available
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold text-zinc-600">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Away / Holiday</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Tentative</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-black border border-amber-400"></span> Band Event</span>
+          </div>
+        </div>
+
+        <!-- Day of Week Headers -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">
+          <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="memberCalendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Selected Date Quick Inspector Bar -->
+        <div id="memberSelectedDayBar" class="p-3.5 rounded-xl bg-zinc-950 text-white border border-amber-500/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Member Events & Rehearsals List -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-zinc-950">Upcoming Middleton Band Scheduled Dates</h3>
+          <span class="text-xs text-zinc-500">Tap a status button on any date to save immediately</span>
+        </div>
+        <div id="memberEventsList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MANAGEMENT AREA ==================== -->
+    <div id="managerPortalView" class="space-y-6">
+
+      <!-- VIEW 1: DIARY & UPCOMING EVENTS -->
+      <section id="view-diary" class="space-y-6">
+        <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <!-- Full Middleton Band Branding Block -->
+            <div class="shrink-0 bg-black border border-amber-500/50 rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-sm">
+              <svg class="w-12 h-12 shrink-0" viewBox="8 8 80 84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Middleton Band Logo">
+                <use href="#middleton-archer-emblem" />
+              </svg>
+              <div class="leading-tight select-none">
+                <div class="text-sm font-black tracking-wider mb-logo-text">MIDDLETON</div>
+                <div class="text-[11px] font-extrabold tracking-[0.18em] mb-logo-text">-BAND-</div>
+                <div class="text-[8px] font-bold tracking-wider uppercase mt-0.5 mb-logo-text">REGISTERED CHARITY NO: 1175298</div>
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-zinc-950">Middleton Band Diary &amp; Events</h2>
+              <p class="text-sm text-zinc-600 mt-0.5">Add rehearsals, concerts, contests, and jobs. Click any date to inspect the availability checker, seating chart, or manage deps.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" onclick="openBulkAwayModal()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-bold transition flex items-center gap-1.5">
+              <span>+ Record Player Time Away</span>
+            </button>
+            <button type="button" onclick="openEventModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-sm font-extrabold shadow-sm transition flex items-center gap-1.5">
+              <span>+ Add Event / Rehearsal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="diaryStatsRow">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-zinc-200 shadow-sm">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-zinc-500 uppercase tracking-wider mr-1">Filter:</span>
+            <button type="button" onclick="setDiaryFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-black mb-logo-text">All Dates</button>
+            <button type="button" onclick="setDiaryFilter('jobs')" id="filter-jobs" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 text-zinc-700 hover:bg-zinc-200">Jobs / Engagements Only</button>
+            <button type="button" onclick="setDiaryFilter('rehearsals')" id="filter-rehearsals" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 text-zinc-700 hover:bg-zinc-200">Rehearsals Only</button>
+          </div>
+          <span class="text-xs text-zinc-500">All dates shown in DD/MM/YYYY format</span>
+        </div>
+
+        <!-- Events List -->
+        <div id="diaryEventsList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- VIEW 2: AVAILABILITY & EVENT CHECKER + VISUAL FORMATION -->
+      <section id="view-formation" class="hidden space-y-6">
+        <!-- Top Header & Quick Date/Event Picker -->
+        <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-black mb-logo-text border border-amber-500/40">Pre-Booking &amp; Lineup Tool</span>
+              <h2 class="text-xl font-extrabold text-zinc-950">Availability &amp; Event Checker</h2>
+            </div>
+            <p class="text-sm text-zinc-600 mt-0.5">Scan the monthly calendar for holiday clusters, test any proposed gig date against your target player count, and inspect the 8-row band formation.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label for="formationEventSelect" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Jump to Diary Event</label>
+              <select id="formationEventSelect" onchange="onFormationEventPick(this.value)" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div>
+              <label for="formationDateInput" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Selected Date</label>
+              <input type="date" id="formationDateInput" onchange="onFormationDateChange(this.value)" class="rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm font-semibold text-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Column Management Calendar + Pre-Booking Event Checker -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+          <!-- Left (7 cols): Monthly Band Calendar (Holiday Cluster Spotter) -->
+          <div class="xl:col-span-7 bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-zinc-950">Monthly Band Calendar</h3>
+                <p class="text-xs text-zinc-500">Spot holiday clusters &amp; scheduled events at a glance. Click any day to check readiness.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="shiftManagerCalendarMonth(-1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-extrabold">&larr;</button>
+                <span id="managerCalMonthTitle" class="px-3 py-1.5 rounded-lg bg-black mb-logo-text border border-amber-500/30 text-xs font-extrabold min-w-[135px] text-center">Month Year</span>
+                <button type="button" onclick="shiftManagerCalendarMonth(1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-extrabold">&rarr;</button>
+                <button type="button" onclick="resetManagerCalendarToday()" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">Today</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-bold text-zinc-600">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Clear / Low Absence</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 2–3 Away / Tent</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> 4+ Away (Holiday Cluster)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-black border border-amber-400"></span> Band Event</span>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold uppercase tracking-wider text-zinc-500">
+              <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+            </div>
+
+            <div id="managerCalendarGrid" class="grid grid-cols-7 gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Pre-Booking Event Checker -->
+          <div class="xl:col-span-5 bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2 border-b border-zinc-100 pb-3">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">Enquiry &amp; Gig Feasibility</span>
+                <h3 class="text-base font-extrabold text-zinc-950">Pre-Booking Event Checker</h3>
+              </div>
+              <button type="button" onclick="bookEventFromChecker()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shadow-xs transition shrink-0">
+                + Book Event on Date
+              </button>
+            </div>
+
+            <!-- Proposed Date & Target Player Count Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+              <div>
+                <label for="checkerDateInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-zinc-600 mb-1">Proposed Date</label>
+                <input type="date" id="checkerDateInput" onchange="onFormationDateChange(this.value)" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="checkerTargetInput" class="block text-[11px] font-extrabold uppercase tracking-wider text-zinc-600 mb-1">Target Player Count</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="adjustCheckerTarget(-1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-900 text-xs font-black">-</button>
+                  <input type="number" id="checkerTargetInput" min="1" max="50" value="25" onchange="onCheckerTargetChange(this.value)" class="w-full rounded-lg border border-zinc-300 bg-white px-2 py-1.5 text-center text-xs font-black text-zinc-950 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" onclick="adjustCheckerTarget(1)" class="px-2.5 py-1.5 rounded-lg bg-zinc-200 hover:bg-zinc-300 text-zinc-900 text-xs font-black">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Instant Readiness Verdict Banner -->
+            <div id="checkerVerdictBox" class="rounded-2xl p-4 border-2 space-y-1.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Section-by-Section Readiness Breakdown (All 8 Sections) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700">Section-by-Section Readiness</h4>
+                <span class="text-[11px] text-zinc-500">Avail / Total Chairs</span>
+              </div>
+              <div id="checkerSectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Away & Tentative Players List for Proposed Date -->
+            <div class="space-y-2 pt-1 border-t border-zinc-100">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-zinc-700">Away &amp; Tentative Players on This Date</h4>
+              <div id="checkerAbsencesList" class="space-y-1.5 max-h-48 overflow-y-auto">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend & Counts -->
+        <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Available
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Away / Off
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Tentative
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-300">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span> Vacant — Not Available
+            </span>
+          </div>
+          <div id="formationDateSummary" class="text-xs sm:text-sm font-bold text-zinc-700">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Visual Seating Stage -->
+        <div class="stage-arc rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl border border-amber-500/30 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+            <span class="text-xs font-extrabold uppercase tracking-widest mb-logo-text">Middleton Band Seating Formation (Click Any Chair to Update)</span>
+            <span id="formationActiveEventBadge" class="text-xs text-zinc-300 font-medium"></span>
+          </div>
+
+          <div id="formationGridContainer" class="space-y-5">
+            <!-- Rows populated dynamically -->
+          </div>
+
+          <div class="pt-2 flex flex-col items-center">
+            <div class="px-6 py-2 rounded-full bg-zinc-900 border border-amber-500/40 text-xs font-extrabold uppercase tracking-widest mb-logo-text shadow">
+              Front of Stage / Audience
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FORMATION & DEP ALLOCATION -->
+      <section id="view-jobs" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-zinc-950">Formation &amp; Dep Allocation Board</h2>
+            <p class="text-sm text-zinc-600 mt-0.5">Inspect regular availability, track which deps have already been contacted, and assign deputy players to cover gaps.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label for="depJobSelect" class="block text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-1">Select Upcoming Job</label>
+              <select id="depJobSelect" onchange="onDepJobChange(this.value)" class="rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2 text-sm font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <button type="button" onclick="copyDepSheetSummary()" class="self-end px-4 py-2 rounded-xl bg-black hover:bg-zinc-900 mb-logo-text border border-amber-500/40 text-xs sm:text-sm font-extrabold transition shadow-sm">
+              Copy Lineup &amp; Dep Sheet
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left: Formation Diagram with Deps -->
+          <div class="xl:col-span-8 stage-arc rounded-3xl p-4 sm:p-6 shadow-xl border border-amber-500/30 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+              <div>
+                <h3 id="depJobTitle" class="text-base sm:text-lg font-extrabold text-white">Upcoming Job</h3>
+                <p id="depJobMeta" class="text-xs text-zinc-400 mt-0.5"></p>
+                <div id="depJobLocationBar" class="mt-2 flex flex-wrap items-center gap-2"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Regular Avail</span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Gap (Needs Dep)</span>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/40">Dep Allocated</span>
+              </div>
+            </div>
+
+            <div id="depFormationContainer" class="space-y-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="pt-1 flex justify-center">
+              <div class="px-5 py-1.5 rounded-full bg-zinc-900 border border-amber-500/40 text-[11px] font-extrabold uppercase tracking-widest mb-logo-text">
+                Front of Stage / Audience
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Gaps & Dep Allocation Queue + Outreach Tracker -->
+          <div class="xl:col-span-4 space-y-4">
+            <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-extrabold text-zinc-950">Gaps &amp; Dep Assignments</h3>
+                <span id="depGapBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0 Gaps</span>
+              </div>
+              <p class="text-xs text-zinc-500 mb-4">Any chair marked <strong>Away</strong>, <strong>Tentative</strong>, or <strong>Vacant</strong> is listed below so you can book a dep.</p>
+              <div id="depQueueList" class="space-y-3">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Dep Outreach & Availability Log (Avoid Double-Contacting Deps) -->
+            <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-950">Dep Contact &amp; Availability Log</h3>
+                  <p class="text-[11px] text-zinc-500">Track who has already been approached for this job so management never contacts a dep twice.</p>
+                </div>
+                <span id="depOutreachCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-950 shrink-0">0 Logged</span>
+              </div>
+
+              <form onsubmit="addDepOutreachEntry(event)" class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2.5">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-zinc-600">Log Dep Approach</div>
+                <div>
+                  <select id="outreachPoolSelect" onchange="fillOutreachFromPool(this.value)" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-zinc-800">
+                    <option value="">-- Pick from Friends of Middleton Band or type below --</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="text" id="outreachNameInput" required placeholder="Dep Name *" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-semibold" />
+                  <input type="text" id="outreachInstrumentInput" placeholder="Instrument / Chair" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <select id="outreachStatusInput" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800">
+                    <option value="asked">Asked — Awaiting Reply</option>
+                    <option value="available">Available (Reserve / Ready)</option>
+                    <option value="confirmed">Confirmed for Job</option>
+                    <option value="unavailable">Unavailable / Declined</option>
+                  </select>
+                  <input type="text" id="outreachByInput" placeholder="Contacted by / Note (e.g. Texted)" class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs" />
+                </div>
+                <button type="submit" class="w-full py-2 rounded-lg bg-black hover:bg-zinc-900 mb-logo-text text-xs font-extrabold transition">
+                  + Record Dep Contact
+                </button>
+              </form>
+
+              <div id="depOutreachList" class="space-y-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: POSITIONS, ROSTER & FRIENDS OF MIDDLETON BAND DEPS -->
+      <section id="view-roster" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-xl font-extrabold text-zinc-950">Positions, Band Roster &amp; Friends of Middleton Band Deps</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black mb-logo-text border border-amber-500/40">Management Only</span>
+            </div>
+            <p class="text-sm text-zinc-600 mt-0.5">Edit band positions, assign regular players with private phone/email contact details, and maintain your Friends of Middleton Band deputy list.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openSeatEditorModal()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shadow-sm transition">
+              + Add Position / Seat
+            </button>
+            <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition">
+              Download Backup (.json)
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition cursor-pointer">
+              Restore Backup
+              <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left: Band Positions & Players by Formation Row -->
+          <div class="xl:col-span-8 bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-zinc-950">Middleton Band Positions &amp; Player Contacts</h3>
+                <p class="text-xs text-zinc-500">Leave a player name blank if a position is currently vacant (vacant seats show as Not Available). Phone &amp; email are hidden from the Member Area.</p>
+              </div>
+              <span id="rosterSeatCountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-100 text-zinc-700">0 Seats</span>
+            </div>
+            <div id="rosterSectionsContainer" class="space-y-5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Right: Friends of Middleton Band Deps + Quick Clear Tools -->
+          <div class="xl:col-span-4 space-y-5">
+            <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-950">Friends of Middleton Band Deps</h3>
+                  <p class="text-xs text-zinc-500">Private deputy directory &amp; contacts (Management Only)</p>
+                </div>
+                <button type="button" onclick="openDepPoolModal()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">
+                  + Add Friend / Dep
+                </button>
+              </div>
+              <div id="depPoolListContainer" class="space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Clean Slate / Data Reset Tools -->
+            <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-5 space-y-3">
+              <h3 class="text-sm font-extrabold text-zinc-950">Quick Reset Tools</h3>
+              <p class="text-xs text-zinc-500">Need to clear test entries before sharing with Middleton Band?</p>
+              <div class="flex flex-col gap-2">
+                <button type="button" onclick="confirmClearAllAvailability()" class="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold text-left transition">
+                  Clear All Availability, Outreach &amp; Dep Bookings
+                </button>
+                <button type="button" onclick="confirmClearAllPlayerNames()" class="w-full py-2 px-3 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold text-left transition">
+                  Set All Seats to Vacant (Clear Player Names)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal: Add / Edit Event -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <h3 id="eventModalHeading" class="text-base font-extrabold mb-logo-text">Add Band Event / Rehearsal</h3>
+        <button type="button" onclick="closeModal('eventModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveEventForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editEventId" value="" />
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Event / Rehearsal Title *</label>
+          <input type="text" id="evTitle" required placeholder="e.g. Bandroom Rehearsal or Summer Bandstand Concert" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Date *</label>
+            <input type="date" id="evDate" required class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Category *</label>
+            <select id="evType" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="Rehearsal">Rehearsal</option>
+              <option value="Concert">Concert</option>
+              <option value="Contest">Contest</option>
+              <option value="Parade">Parade / March</option>
+              <option value="Job">Private / Paid Job</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Time / Call Time</label>
+            <input type="text" id="evTime" placeholder="e.g. 7:45pm – 9:45pm" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Venue Name</label>
+            <input type="text" id="evVenue" placeholder="e.g. Middleton Bandroom / Town Hall" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Location / Postcode or Google Maps Link</label>
+          <input type="text" id="evMapQuery" placeholder="e.g. M24 6AA or paste https://maps.google.com/..." class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p class="text-[11px] text-zinc-500 mt-1">Enter a postcode/address or paste a Google Maps URL — a clickable map link will appear on the event and Jobs page.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Dress Code &amp; Notes</label>
+          <input type="text" id="evNotes" placeholder="e.g. Full Concert Blacks, Music Folder #1" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="evIsJob" checked class="w-4 h-4 rounded text-amber-500 focus:ring-amber-500" />
+          <label for="evIsJob" class="text-xs font-semibold text-zinc-700">Include on "Formation &amp; Dep Allocation" board (untick for standard rehearsals)</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('eventModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shadow-sm">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Update Seat Availability on a Date -->
+  <div id="seatActionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <div>
+          <h3 id="seatModalChair" class="text-base font-extrabold mb-logo-text">Seat Details</h3>
+          <p id="seatModalDateLabel" class="text-xs text-zinc-400"></p>
+        </div>
+        <button type="button" onclick="closeModal('seatActionModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Player Name (Blank = Vacant)</label>
+            <input type="text" id="seatModalPlayerName" placeholder="Leave blank if vacant" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Phone</label>
+            <input type="text" id="seatModalPlayerPhone" placeholder="e.g. 07700 900123" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Email</label>
+          <input type="email" id="seatModalPlayerEmail" placeholder="e.g. player@email.com" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div id="seatModalVacantNotice" class="hidden p-3 rounded-xl bg-zinc-100 border border-zinc-300 text-xs text-zinc-700">
+          This position currently has no player assigned, so it automatically shows as <strong>Vacant — Not Available</strong> until filled or covered by a dep.
+        </div>
+
+        <div id="seatModalStatusSection">
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-2">Availability on this Date</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectSeatModalStatus('available')" id="statusBtn-available" class="py-2.5 px-2 rounded-xl border text-xs font-extrabold transition">Available</button>
+            <button type="button" onclick="selectSeatModalStatus('away')" id="statusBtn-away" class="py-2.5 px-2 rounded-xl border text-xs font-extrabold transition">Away / Off</button>
+            <button type="button" onclick="selectSeatModalStatus('tentative')" id="statusBtn-tentative" class="py-2.5 px-2 rounded-xl border text-xs font-extrabold transition">Tentative</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Reason / Note (optional)</label>
+          <input type="text" id="seatModalNote" placeholder="e.g. Holiday, Work shift, Exam" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('seatActionModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="button" onclick="saveSeatActionModal()" class="px-5 py-2 rounded-xl bg-black hover:bg-zinc-900 mb-logo-text text-xs font-extrabold shadow-sm">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Assign Deputy (Dep) Player -->
+  <div id="assignDepModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <div>
+          <h3 id="assignDepHeading" class="text-base font-extrabold">Allocate Dep Player</h3>
+          <p id="assignDepSubheading" class="text-xs text-indigo-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeModal('assignDepModal')" class="text-indigo-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Choose from Friends of Middleton Band Deps</label>
+          <select id="assignDepPoolSelect" onchange="fillDepFromPool(this.value)" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2 text-xs font-semibold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Dep Player Name *</label>
+          <input type="text" id="assignDepNameInput" placeholder="e.g. Sarah Jenkins" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Contact / Fee / Notes</label>
+          <input type="text" id="assignDepContactInput" placeholder="e.g. 07700 900111 • Confirmed" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="saveDepToPoolCheck" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+          <label for="saveDepToPoolCheck" class="text-xs font-semibold text-zinc-700">Save this player to Friends of Middleton Band Deps</label>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="clearDepAssignment()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+            Remove Dep
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('assignDepModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+            <button type="button" onclick="saveDepAssignment()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Save Dep</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Band Position & Player -->
+  <div id="seatEditorModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <h3 id="seatEditorHeading" class="text-base font-extrabold mb-logo-text">Add Band Position / Seat</h3>
+        <button type="button" onclick="closeModal('seatEditorModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveSeatEditorForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editSeatId" value="" />
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Formation Row *</label>
+          <select id="seatRowInput" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Chair / Position Title *</label>
+          <input type="text" id="seatChairInput" required placeholder="e.g. Solo Cornet 2 or 1st Baritone" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Regular Player Name (Leave blank if Vacant)</label>
+          <input type="text" id="seatPlayerInput" placeholder="Leave blank for Vacant — Not Available" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Phone (Management Only)</label>
+            <input type="text" id="seatPhoneInput" placeholder="e.g. 07700 900123" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Email (Management Only)</label>
+            <input type="email" id="seatEmailInput" placeholder="e.g. player@email.com" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('seatEditorModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shadow-sm">Save Position</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Friend of Middleton Band Dep -->
+  <div id="depPoolModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-indigo-950 text-white flex items-center justify-between">
+        <h3 id="depPoolModalHeading" class="text-base font-extrabold">Add Friend of Middleton Band Dep</h3>
+        <button type="button" onclick="closeModal('depPoolModal')" class="text-indigo-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="saveDepPoolForm(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editPoolDepId" value="" />
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Dep Player Name *</label>
+          <input type="text" id="poolDepNameInput" required placeholder="e.g. David Taylor" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Instrument(s) Covered *</label>
+          <input type="text" id="poolDepInstInput" required placeholder="e.g. Cornet / Flugel / Tenor Horn" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Phone Number</label>
+            <input type="text" id="poolDepPhoneInput" placeholder="e.g. 07700 900111" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Email Address</label>
+            <input type="email" id="poolDepEmailInput" placeholder="e.g. dep@email.com" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Notes (Availability, Transport, etc.)</label>
+          <input type="text" id="poolDepContactInput" placeholder="e.g. Drives, happy to play 2nd or 3rd Cornet" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('depPoolModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">Save Friend / Dep</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Bulk Record Player Time Away -->
+  <div id="bulkAwayModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold mb-logo-text">Record Player Time Away</h3>
+          <p class="text-xs text-zinc-400">Select a band member and tick the dates/events they cannot attend</p>
+        </div>
+        <button type="button" onclick="closeModal('bulkAwayModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Band Member / Chair</label>
+          <select id="bulkPlayerSelect" class="w-full rounded-xl border border-zinc-300 bg-zinc-50 px-3.5 py-2 text-sm font-bold text-zinc-950 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Status to Apply</label>
+            <select id="bulkStatusSelect" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="away">Away / Off</option>
+              <option value="tentative">Tentative</option>
+              <option value="available">Available</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Reason / Note</label>
+            <input type="text" id="bulkNoteInput" placeholder="e.g. Holiday, Shift work" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1.5">Tick Upcoming Dates / Events</label>
+          <div id="bulkDatesChecklist" class="max-h-48 overflow-y-auto rounded-xl border border-zinc-200 divide-y divide-zinc-100 bg-zinc-50">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Or Custom Date (optional)</label>
+          <input type="date" id="bulkCustomDateInput" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('bulkAwayModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="button" onclick="saveBulkAway()" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">Save Time Away</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Management PIN & Member Area Link -->
+  <div id="pinSettingsModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <h3 class="text-base font-extrabold mb-logo-text">Management PIN &amp; Member Area Link</h3>
+        <button type="button" onclick="closeModal('pinSettingsModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-zinc-600">
+          Share the <strong>Member Area</strong> link with Middleton Band players so they can log their holidays and event availability without accessing management settings, dep contacts, or position controls.
+        </p>
+        <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-zinc-600">Direct Member Area Link</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="memberShareLinkInput" readonly class="w-full rounded-lg border border-zinc-300 bg-white px-2.5 py-1.5 text-xs text-zinc-700 font-mono" />
+            <button type="button" onclick="copyMemberShareLink()" class="px-3 py-1.5 rounded-lg bg-black hover:bg-zinc-900 mb-logo-text text-xs font-extrabold shrink-0">Copy</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-600 mb-1">Optional 4-Digit Management PIN (Leave blank for no PIN)</label>
+          <input type="password" id="managerPinInput" maxlength="6" inputmode="numeric" placeholder="e.g. 1234" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2 text-sm font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p class="text-[11px] text-zinc-500 mt-1">If set, anyone switching from the Member Area back into the Management Area must enter this PIN.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-100">
+          <button type="button" onclick="closeModal('pinSettingsModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="button" onclick="saveManagerPinSettings()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold shadow-sm">Save PIN Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Enter Management PIN -->
+  <div id="pinPromptModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-zinc-200 overflow-hidden">
+      <div class="px-6 py-4 bg-black text-white border-b border-amber-500/30 flex items-center justify-between">
+        <h3 class="text-base font-extrabold mb-logo-text">Enter Management PIN</h3>
+        <button type="button" onclick="closeModal('pinPromptModal')" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="verifyManagerPin(event)" class="p-6 space-y-4">
+        <p class="text-xs text-zinc-600">Enter your Middleton Band Management PIN to unlock full editing access.</p>
+        <input type="password" id="pinPromptInput" required maxlength="6" inputmode="numeric" placeholder="••••" class="w-full rounded-xl border border-zinc-300 px-3.5 py-2.5 text-center text-lg font-extrabold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        <p id="pinPromptError" class="hidden text-xs font-bold text-rose-600">Incorrect PIN. Please try again.</p>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('pinPromptModal')" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold">Unlock Management</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 bg-black text-white px-4 py-3 rounded-xl shadow-xl border border-amber-500/50 text-xs font-bold flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+    <span id="toastMessage">Saved</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'middletonBandManager_v1';
+    const LEGACY_KEYS = ['brassBandManagerData_v4', 'brassBandManagerData_v3', 'brassBandManagerData_v2', 'brassBandManagerData_v1'];
+
+    const FORMATION_ROWS = [
+      { id: 'back-cornets', label: 'Back Row Cornets' },
+      { id: 'front-cornets', label: 'Front Row Cornets' },
+      { id: 'horns-flugel', label: 'Horns and Flugel' },
+      { id: 'euphs-baris', label: 'Euphs and Baris' },
+      { id: 'trombones', label: 'Trombones' },
+      { id: 'basses', label: 'Basses' },
+      { id: 'percussion', label: 'Percussion' },
+      { id: 'conductor', label: 'Conductor / MD' }
+    ];
+
+    function migrateLegacyRowId(rowId, chairName) {
+      const validIds = FORMATION_ROWS.map(r => r.id);
+      if (validIds.includes(rowId)) return rowId;
+      const chair = (chairName || '').toLowerCase();
+      if (chair.includes('conductor') || chair.includes('md') || chair.includes('musical director')) return 'conductor';
+      if (rowId === 'back-row') {
+        return chair.includes('percussion') || chair.includes('timpani') ? 'percussion' : 'basses';
+      }
+      if (rowId === 'middle-back') {
+        if (chair.includes('trombone')) return 'trombones';
+        if (chair.includes('euphonium') || chair.includes('baritone')) return 'euphs-baris';
+        return 'trombones';
+      }
+      if (rowId === 'middle-front') {
+        if (chair.includes('baritone') || chair.includes('euphonium')) return 'euphs-baris';
+        if (chair.includes('flugel') || chair.includes('horn')) return 'horns-flugel';
+        return 'horns-flugel';
+      }
+      if (rowId === 'front-row') {
+        if (chair.includes('flugel')) return 'horns-flugel';
+        if (chair.includes('soprano') || chair.includes('repiano') || chair.includes('2nd cornet') || chair.includes('3rd cornet')) {
+          return 'back-cornets';
+        }
+        return 'front-cornets';
+      }
+      return 'front-cornets';
+    }
+
+    const DEFAULT_PLAYERS = [
+      { id: 'p-sop', row: 'back-cornets', chair: 'Eb Soprano Cornet', name: '', phone: '', email: '' },
+      { id: 'p-rep', row: 'back-cornets', chair: 'Repiano Cornet', name: '', phone: '', email: '' },
+      { id: 'p-2ndc1', row: 'back-cornets', chair: '2nd Cornet', name: '', phone: '', email: '' },
+      { id: 'p-3rdc1', row: 'back-cornets', chair: '3rd Cornet 1', name: '', phone: '', email: '' },
+      { id: 'p-3rdc2', row: 'back-cornets', chair: '3rd Cornet 2', name: '', phone: '', email: '' },
+
+      { id: 'p-prin', row: 'front-cornets', chair: 'Principal Cornet', name: '', phone: '', email: '' },
+      { id: 'p-solo2', row: 'front-cornets', chair: 'Solo Cornet 2', name: '', phone: '', email: '' },
+      { id: 'p-solo3', row: 'front-cornets', chair: 'Solo Cornet 3', name: '', phone: '', email: '' },
+      { id: 'p-solo4', row: 'front-cornets', chair: 'Solo Cornet 4', name: '', phone: '', email: '' },
+
+      { id: 'p-flugel', row: 'horns-flugel', chair: 'Flugelhorn', name: '', phone: '', email: '' },
+      { id: 'p-soloh', row: 'horns-flugel', chair: 'Solo Tenor Horn', name: '', phone: '', email: '' },
+      { id: 'p-1sth', row: 'horns-flugel', chair: '1st Tenor Horn', name: '', phone: '', email: '' },
+      { id: 'p-2ndh', row: 'horns-flugel', chair: '2nd Tenor Horn', name: '', phone: '', email: '' },
+
+      { id: 'p-euph1', row: 'euphs-baris', chair: 'Solo Euphonium', name: '', phone: '', email: '' },
+      { id: 'p-euph2', row: 'euphs-baris', chair: '2nd Euphonium', name: '', phone: '', email: '' },
+      { id: 'p-bari1', row: 'euphs-baris', chair: '1st Baritone', name: '', phone: '', email: '' },
+      { id: 'p-bari2', row: 'euphs-baris', chair: '2nd Baritone', name: '', phone: '', email: '' },
+
+      { id: 'p-trb1', row: 'trombones', chair: 'Solo Trombone', name: '', phone: '', email: '' },
+      { id: 'p-trb2', row: 'trombones', chair: '2nd Trombone', name: '', phone: '', email: '' },
+      { id: 'p-btrb', row: 'trombones', chair: 'Bass Trombone', name: '', phone: '', email: '' },
+
+      { id: 'p-eb1', row: 'basses', chair: 'Solo Eb Bass', name: '', phone: '', email: '' },
+      { id: 'p-eb2', row: 'basses', chair: '2nd Eb Bass', name: '', phone: '', email: '' },
+      { id: 'p-bb1', row: 'basses', chair: '1st Bb Bass', name: '', phone: '', email: '' },
+      { id: 'p-bb2', row: 'basses', chair: '2nd Bb Bass', name: '', phone: '', email: '' },
+
+      { id: 'p-perc1', row: 'percussion', chair: 'Percussion 1 / Timpani', name: '', phone: '', email: '' },
+      { id: 'p-perc2', row: 'percussion', chair: 'Percussion 2', name: '', phone: '', email: '' },
+      { id: 'p-perc3', row: 'percussion', chair: 'Percussion 3', name: '', phone: '', email: '' },
+
+      { id: 'p-md', row: 'conductor', chair: 'Musical Director / Conductor', name: '', phone: '', email: '' }
+    ];
+
+    function createCleanInitialState() {
+      return {
+        managerPin: '',
+        players: JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
+        events: [],
+        availability: {},
+        depAssignments: {},
+        depOutreach: {},
+        depPool: []
+      };
+    }
+
+    function readWindowNameBackup() {
+      try {
+        if (window.name && window.name.startsWith('MIDDLETON_BAND_BACKUP:')) {
+          return JSON.parse(window.name.slice('MIDDLETON_BAND_BACKUP:'.length));
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function writeWindowNameBackup(dataObj) {
+      try {
+        window.name = 'MIDDLETON_BAND_BACKUP:' + JSON.stringify(dataObj);
+      } catch (e) {}
+    }
+
+    function normalizeState(parsed) {
+      if (!parsed || typeof parsed !== 'object') return createCleanInitialState();
+      const base = createCleanInitialState();
+      const migratedPlayers = Array.isArray(parsed.players) && parsed.players.length
+        ? parsed.players.map(p => ({
+            id: p.id || `p-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            row: migrateLegacyRowId(p.row, p.chair),
+            chair: p.chair || 'Band Seat',
+            name: (p.name || '').trim(),
+            phone: (p.phone || '').trim(),
+            email: (p.email || '').trim()
+          }))
+        : base.players;
+
+      const hasConductor = migratedPlayers.some(p => p.row === 'conductor');
+      if (!hasConductor) {
+        migratedPlayers.push({ id: 'p-md', row: 'conductor', chair: 'Musical Director / Conductor', name: '', phone: '', email: '' });
+      }
+
+      const migratedPool = Array.isArray(parsed.depPool)
+        ? parsed.depPool.map(d => ({
+            id: d.id || `dep-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            name: (d.name || '').trim(),
+            instrument: (d.instrument || '').trim(),
+            phone: (d.phone || '').trim(),
+            email: (d.email || '').trim(),
+            contact: (d.contact || '').trim()
+          }))
+        : [];
+
+      const migratedEvents = Array.isArray(parsed.events)
+        ? parsed.events.map(ev => ({
+            ...ev,
+            mapQuery: (ev.mapQuery || '').trim()
+          }))
+        : [];
+
+      return {
+        managerPin: typeof parsed.managerPin === 'string' ? parsed.managerPin : '',
+        players: migratedPlayers,
+        events: migratedEvents,
+        availability: parsed.availability && typeof parsed.availability === 'object' ? parsed.availability : {},
+        depAssignments: parsed.depAssignments && typeof parsed.depAssignments === 'object' ? parsed.depAssignments : {},
+        depOutreach: parsed.depOutreach && typeof parsed.depOutreach === 'object' ? parsed.depOutreach : {},
+        depPool: migratedPool
+      };
+    }
+
+    function loadState() {
+      let raw = null;
+      try {
+        raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const key of LEGACY_KEYS) {
+            const legacy = localStorage.getItem(key);
+            if (legacy) {
+              raw = legacy;
+              break;
+            }
+          }
+        }
+      } catch (e) {}
+
+      if (raw) {
+        try {
+          const normalized = normalizeState(JSON.parse(raw));
+          saveState(normalized);
+          return normalized;
+        } catch (e) {}
+      }
+
+      const winBackup = readWindowNameBackup();
+      if (winBackup) {
+        const normalized = normalizeState(winBackup);
+        saveState(normalized);
+        return normalized;
+      }
+
+      const fresh = createCleanInitialState();
+      saveState(fresh);
+      return fresh;
+    }
+
+    let state = loadState();
+
+    function saveState(targetState = state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(targetState));
+      } catch (e) {}
+      writeWindowNameBackup(targetState);
+    }
+
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const todayDateObj = new Date(todayIso + 'T12:00:00');
+
+    let activePortal = window.location.hash === '#member' ? 'member' : 'manager';
+    let managerUnlocked = !state.managerPin;
+    let activeTab = 'diary';
+    let diaryFilter = 'all';
+
+    let selectedFormationDate = todayIso;
+    let managerCalYear = todayDateObj.getFullYear();
+    let managerCalMonth = todayDateObj.getMonth();
+    let checkerTargetPlayers = 25;
+
+    let selectedDepJobId = state.events.find(e => e.isJob)?.id || state.events[0]?.id || '';
+
+    let selectedMemberSeatId = state.players.find(p => p.name)?.id || state.players[0]?.id || '';
+    let memberCalYear = todayDateObj.getFullYear();
+    let memberCalMonth = todayDateObj.getMonth();
+    let memberSelectedCalDate = todayIso;
+    let memberTapMode = 'away';
+
+    let modalSeatId = null;
+    let modalSeatStatus = 'available';
+    let modalDepEventId = null;
+    let modalDepSeatId = null;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDateUK(isoStr) {
+      if (!isoStr || !isoStr.includes('-')) return isoStr || '';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function getDayNameUK(isoStr) {
+      if (!isoStr) return '';
+      const dt = new Date(isoStr + 'T12:00:00');
+      return dt.toLocaleDateString('en-GB', { weekday: 'short' });
+    }
+
+    function toIsoDate(year, monthZeroIdx, day) {
+      const m = String(monthZeroIdx + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function getMonthLabel(year, monthZeroIdx) {
+      const dt = new Date(year, monthZeroIdx, 15, 12, 0, 0);
+      return dt.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    }
+
+    function getMonthGridCells(year, monthZeroIdx) {
+      const firstDay = new Date(year, monthZeroIdx, 1, 12, 0, 0);
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, monthZeroIdx + 1, 0).getDate();
+      const cells = [];
+      for (let i = 0; i < startWeekday; i++) {
+        cells.push(null);
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        cells.push({
+          day,
+          iso: toIsoDate(year, monthZeroIdx, day)
+        });
+      }
+      return cells;
+    }
+
+    function getGoogleMapsUrl(ev) {
+      if (!ev) return '';
+      const raw = (ev.mapQuery || '').trim();
+      if (raw) {
+        if (/^https?:\/\//i.test(raw)) return raw;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(raw)}`;
+      }
+      const venue = (ev.venue || '').trim();
+      if (venue) {
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
+      }
+      return '';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function isSeatVacant(seat) {
+      return !seat || !seat.name || seat.name.trim() === '';
+    }
+
+    function getSeatStatusOnDate(seat, dateStr) {
+      if (isSeatVacant(seat)) {
+        return { status: 'vacant', note: 'Vacant Chair' };
+      }
+      const dayMap = state.availability[dateStr] || {};
+      return dayMap[seat.id] || { status: 'available', note: '' };
+    }
+
+    function requestPortalSwitch(target) {
+      if (target === 'member') {
+        activePortal = 'member';
+        try { history.replaceState(null, '', '#member'); } catch (e) {}
+        applyPortalUI();
+        renderMemberPortal();
+        return;
+      }
+
+      if (state.managerPin && !managerUnlocked) {
+        document.getElementById('pinPromptInput').value = '';
+        document.getElementById('pinPromptError').classList.add('hidden');
+        openModal('pinPromptModal');
+        return;
+      }
+
+      activePortal = 'manager';
+      try { history.replaceState(null, '', '#manager'); } catch (e) {}
+      applyPortalUI();
+      renderAll();
+    }
+
+    function verifyManagerPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('pinPromptInput').value.trim();
+      if (entered === state.managerPin) {
+        managerUnlocked = true;
+        closeModal('pinPromptModal');
+        activePortal = 'manager';
+        try { history.replaceState(null, '', '#manager'); } catch (e) {}
+        applyPortalUI();
+        renderAll();
+        showToast('Management Area unlocked');
+      } else {
+        document.getElementById('pinPromptError').classList.remove('hidden');
+      }
+    }
+
+    function applyPortalUI() {
+      const isMember = activePortal === 'member';
+      document.getElementById('memberPortalView').classList.toggle('hidden', !isMember);
+      document.getElementById('managerPortalView').classList.toggle('hidden', isMember);
+      document.getElementById('managerNavTabs').classList.toggle('hidden', isMember);
+      document.getElementById('managerPinSettingsBtn').classList.toggle('hidden', isMember);
+
+      const pill = document.getElementById('portalModePill');
+      const sub = document.getElementById('portalSubtitle');
+      const btnMgr = document.getElementById('portalBtnManager');
+      const btnMem = document.getElementById('portalBtnMember');
+
+      if (isMember) {
+        pill.textContent = 'Member Area';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-black border border-amber-300';
+        sub.innerHTML = 'Member Self-Service &amp; Holiday Calendar &bull; <span class="font-bold mb-logo-text">REGISTERED CHARITY NO: 1175298</span>';
+        btnMem.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-black shadow-sm';
+        btnMgr.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-300 hover:text-white';
+      } else {
+        pill.textContent = 'Management Area';
+        pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        sub.innerHTML = 'Events Diary, Availability Checker &amp; Dep Allocation &bull; <span class="font-bold mb-logo-text">REGISTERED CHARITY NO: 1175298</span>';
+        btnMgr.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-500 text-black shadow-sm';
+        btnMem.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-zinc-300 hover:text-white';
+      }
+    }
+
+    function openPinSettingsModal() {
+      const baseUrl = window.location.href.split('#')[0];
+      document.getElementById('memberShareLinkInput').value = `${baseUrl}#member`;
+      document.getElementById('managerPinInput').value = state.managerPin || '';
+      openModal('pinSettingsModal');
+    }
+
+    function copyMemberShareLink() {
+      const input = document.getElementById('memberShareLinkInput');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Member Area link copied');
+      } catch (e) {
+        showToast('Copy the link from the box');
+      }
+    }
+
+    function saveManagerPinSettings() {
+      const newPin = document.getElementById('managerPinInput').value.trim();
+      state.managerPin = newPin;
+      managerUnlocked = true;
+      saveState();
+      closeModal('pinSettingsModal');
+      showToast(newPin ? 'Management PIN saved' : 'Management PIN cleared');
+    }
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ['diary', 'formation', 'jobs', 'roster'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          btn.classList.add('active');
+          btn.classList.remove('text-zinc-200');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-zinc-200');
+        }
+      });
+
+      if (tabName === 'diary') renderDiary();
+      if (tabName === 'formation') renderFormation();
+      if (tabName === 'jobs') renderJobsAndDeps();
+      if (tabName === 'roster') renderRosterAndPool();
+    }
+
+    function jumpToFormationDate(dateStr) {
+      selectedFormationDate = dateStr;
+      if (dateStr && dateStr.includes('-')) {
+        const dt = new Date(dateStr + 'T12:00:00');
+        managerCalYear = dt.getFullYear();
+        managerCalMonth = dt.getMonth();
+      }
+      switchTab('formation');
+    }
+
+    function jumpToDepJob(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (ev && !ev.isJob) {
+        ev.isJob = true;
+        saveState();
+      }
+      selectedDepJobId = eventId;
+      switchTab('jobs');
+    }
+
+    // ==================== MEMBER PORTAL & NON-EVENT HOLIDAY CALENDAR ====================
+    function renderMemberPortal() {
+      const select = document.getElementById('memberSeatSelect');
+      const namedSeats = state.players.filter(p => !isSeatVacant(p));
+
+      if (!namedSeats.some(p => p.id === selectedMemberSeatId)) {
+        selectedMemberSeatId = namedSeats[0]?.id || '';
+      }
+
+      select.innerHTML = `<option value="">-- Select your name &amp; seat --</option>` +
+        state.players.map(p => {
+          const vacant = isSeatVacant(p);
+          const label = vacant ? `${p.chair} (Vacant Position)` : `${p.name} — ${p.chair}`;
+          return `<option value="${p.id}" ${p.id === selectedMemberSeatId ? 'selected' : ''} ${vacant ? 'disabled' : ''}>${escapeHtml(label)}</option>`;
+        }).join('');
+
+      const activeSeat = state.players.find(p => p.id === selectedMemberSeatId && !isSeatVacant(p));
+      const badge = document.getElementById('memberSummaryBadge');
+      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date));
+
+      if (!activeSeat) {
+        badge.innerHTML = namedSeats.length === 0
+          ? `<span class="text-amber-300">No player names added yet — Management can add players in Positions &amp; Roster.</span>`
+          : `Select your name above to update your holidays &amp; dates`;
+      } else {
+        let awayTotal = 0;
+        let tentTotal = 0;
+        Object.keys(state.availability).forEach(dStr => {
+          const rec = state.availability[dStr]?.[activeSeat.id];
+          if (rec?.status === 'away') awayTotal++;
+          if (rec?.status === 'tentative') tentTotal++;
+        });
+        badge.innerHTML = `<strong class="mb-logo-text">${escapeHtml(activeSeat.name)}</strong> (${escapeHtml(activeSeat.chair)})<br><span class="text-rose-400">${awayTotal} Away / Holiday</span> &bull; <span class="text-amber-300">${tentTotal} Tentative</span>`;
+      }
+
+      renderMemberHolidayCalendar(activeSeat);
+
+      const listEl = document.getElementById('memberEventsList');
+      if (sortedEvents.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-zinc-200 p-8 text-center text-sm text-zinc-500">
+            No rehearsals or engagements have been added to the Middleton Band calendar yet. You can still mark holidays above on the monthly calendar!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = sortedEvents.map(ev => {
+        const info = activeSeat ? getSeatStatusOnDate(activeSeat, ev.date) : { status: 'available', note: '' };
+        const st = info.status;
+        const mapUrl = getGoogleMapsUrl(ev);
+        const typeColor = {
+          Rehearsal: 'bg-zinc-100 text-zinc-800',
+          Concert: 'bg-amber-100 text-amber-900',
+          Contest: 'bg-purple-100 text-purple-800',
+          Parade: 'bg-emerald-100 text-emerald-800',
+          Job: 'bg-indigo-100 text-indigo-800'
+        }[ev.type] || 'bg-zinc-100 text-zinc-800';
+
+        return `
+          <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-24 shrink-0 rounded-xl bg-black border border-amber-500/40 text-white text-center py-2 px-2">
+                <div class="text-[11px] font-bold uppercase mb-logo-text">${getDayNameUK(ev.date)}</div>
+                <div class="text-xs font-extrabold mt-0.5">${formatDateUK(ev.date)}</div>
+                <div class="text-[10px] text-zinc-300 mt-0.5 truncate">${escapeHtml(ev.time || '')}</div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${typeColor}">${escapeHtml(ev.type)}</span>
+                  <h4 class="text-base font-extrabold text-zinc-950">${escapeHtml(ev.title)}</h4>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-600">
+                  ${ev.venue ? `<span><strong>Venue:</strong> ${escapeHtml(ev.venue)}</span>` : ''}
+                  ${mapUrl ? `<a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-800 underline">View on Google Maps &nearr;</a>` : ''}
+                  ${ev.notes ? `<span><strong>Info:</strong> ${escapeHtml(ev.notes)}</span>` : ''}
+                </div>
+                ${activeSeat && info.note ? `<div class="text-xs font-semibold text-zinc-500">Your note: "${escapeHtml(info.note)}"</div>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="setMemberDateStatus('${ev.date}', 'available')" ${!activeSeat ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${st === 'available' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-white text-zinc-700 border-zinc-300 hover:bg-emerald-50'}">
+                Available
+              </button>
+              <button type="button" onclick="setMemberDateStatus('${ev.date}', 'away')" ${!activeSeat ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${st === 'away' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-white text-zinc-700 border-zinc-300 hover:bg-rose-50'}">
+                Away / Off
+              </button>
+              <button type="button" onclick="setMemberDateStatus('${ev.date}', 'tentative')" ${!activeSeat ? 'disabled' : ''}
+                class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${st === 'tentative' ? 'bg-amber-500 text-black border-amber-500 shadow-xs' : 'bg-white text-zinc-700 border-zinc-300 hover:bg-amber-50'}">
+                Tentative
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setMemberTapMode(mode) {
+      memberTapMode = mode;
+      const styles = {
+        away: 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition',
+        tentative: 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black shadow-xs transition',
+        available: 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-xs transition'
+      };
+      const inactive = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-700 border border-zinc-300 hover:bg-zinc-100 transition';
+      ['away', 'tentative', 'available'].forEach(m => {
+        const btn = document.getElementById(`memTapMode-${m}`);
+        if (btn) btn.className = m === mode ? styles[m] : inactive;
+      });
+    }
+
+    function shiftMemberCalendarMonth(delta) {
+      const dt = new Date(memberCalYear, memberCalMonth + delta, 1, 12, 0, 0);
+      memberCalYear = dt.getFullYear();
+      memberCalMonth = dt.getMonth();
+      renderMemberPortal();
+    }
+
+    function resetMemberCalendarToday() {
+      const now = new Date();
+      memberCalYear = now.getFullYear();
+      memberCalMonth = now.getMonth();
+      memberSelectedCalDate = now.toISOString().slice(0, 10);
+      renderMemberPortal();
+    }
+
+    function renderMemberHolidayCalendar(activeSeat) {
+      document.getElementById('memberCalMonthTitle').textContent = getMonthLabel(memberCalYear, memberCalMonth);
+      const cells = getMonthGridCells(memberCalYear, memberCalMonth);
+      const gridEl = document.getElementById('memberCalendarGrid');
+
+      gridEl.innerHTML = cells.map(cell => {
+        if (!cell) {
+          return `<div class="min-h-[66px] sm:min-h-[76px] rounded-xl bg-zinc-50/60 border border-transparent"></div>`;
+        }
+        const dayEvents = state.events.filter(e => e.date === cell.iso);
+        const info = activeSeat ? getSeatStatusOnDate(activeSeat, cell.iso) : { status: 'available', note: '' };
+        const st = info.status;
+        const isSelected = cell.iso === memberSelectedCalDate;
+        const isToday = cell.iso === todayIso;
+
+        let cellBg = 'bg-white border-zinc-200 hover:border-amber-400';
+        let statusTag = '';
+
+        if (activeSeat) {
+          if (st === 'away') {
+            cellBg = 'bg-rose-50 border-rose-400 text-rose-950';
+            statusTag = `<span class="block w-full truncate px-1 py-0.5 rounded bg-rose-600 text-white text-[9px] sm:text-[10px] font-extrabold text-center">Away</span>`;
+          } else if (st === 'tentative') {
+            cellBg = 'bg-amber-50 border-amber-400 text-amber-950';
+            statusTag = `<span class="block w-full truncate px-1 py-0.5 rounded bg-amber-500 text-black text-[9px] sm:text-[10px] font-extrabold text-center">Tentative</span>`;
+          } else if (info.note) {
+            cellBg = 'bg-emerald-50/70 border-emerald-300';
+            statusTag = `<span class="block w-full truncate px-1 py-0.5 rounded bg-emerald-600 text-white text-[9px] sm:text-[10px] font-bold text-center">Note</span>`;
+          }
+        }
+
+        const ringClass = isSelected ? 'ring-2 ring-amber-500 ring-offset-1' : '';
+
+        return `
+          <button type="button" onclick="onMemberCalendarDayTap('${cell.iso}')"
+            class="cal-day-btn min-h-[66px] sm:min-h-[78px] rounded-xl border p-1.5 flex flex-col justify-between text-left ${cellBg} ${ringClass}">
+            <div class="w-full flex items-center justify-between gap-1">
+              <span class="text-xs font-extrabold ${isToday ? 'px-1.5 py-0.2 rounded-full bg-black mb-logo-text' : 'text-zinc-800'}">${cell.day}</span>
+              ${dayEvents.length > 0 ? `<span class="w-2 h-2 rounded-full bg-black border border-amber-400 shrink-0" title="${escapeHtml(dayEvents.map(e => e.title).join(', '))}"></span>` : ''}
+            </div>
+            <div class="w-full space-y-0.5 mt-1">
+              ${dayEvents.length > 0 ? `<div class="text-[9px] font-bold text-zinc-700 truncate bg-zinc-100 px-1 rounded">${escapeHtml(dayEvents[0].title)}</div>` : ''}
+              ${statusTag}
+              ${activeSeat && info.note ? `<div class="text-[9px] text-zinc-600 truncate">${escapeHtml(info.note)}</div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const barEl = document.getElementById('memberSelectedDayBar');
+      const selEvents = state.events.filter(e => e.date === memberSelectedCalDate);
+      const selInfo = activeSeat ? getSeatStatusOnDate(activeSeat, memberSelectedCalDate) : { status: 'available', note: '' };
+
+      barEl.innerHTML = `
+        <div class="space-y-0.5">
+          <div class="text-xs font-extrabold mb-logo-text">
+            Selected Date: ${getDayNameUK(memberSelectedCalDate)} ${formatDateUK(memberSelectedCalDate)}
+            ${selEvents.length ? `<span class="text-white"> &bull; ${escapeHtml(selEvents.map(e => e.title).join(', '))}</span>` : '<span class="text-zinc-400 font-normal"> &bull; No scheduled band event yet</span>'}
+          </div>
+          <div class="text-xs text-zinc-300">
+            ${activeSeat
+              ? `Current status for <strong>${escapeHtml(activeSeat.name)}</strong>: <span class="uppercase font-extrabold ${selInfo.status === 'away' ? 'text-rose-400' : selInfo.status === 'tentative' ? 'text-amber-300' : 'text-emerald-400'}">${selInfo.status === 'available' ? 'Available' : selInfo.status}</span>${selInfo.note ? ` ("${escapeHtml(selInfo.note)}")` : ''}`
+              : 'Select your name in Step 1 above to mark holidays or availability.'}
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" onclick="setMemberDateStatus('${memberSelectedCalDate}', 'away')" ${!activeSeat ? 'disabled' : ''}
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${selInfo.status === 'away' ? 'bg-rose-600 text-white' : 'bg-zinc-800 hover:bg-rose-600 text-white'}">
+            Mark Away / Holiday
+          </button>
+          <button type="button" onclick="setMemberDateStatus('${memberSelectedCalDate}', 'tentative')" ${!activeSeat ? 'disabled' : ''}
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${selInfo.status === 'tentative' ? 'bg-amber-500 text-black' : 'bg-zinc-800 hover:bg-amber-500 hover:text-black text-white'}">
+            Tentative
+          </button>
+          <button type="button" onclick="setMemberDateStatus('${memberSelectedCalDate}', 'available')" ${!activeSeat ? 'disabled' : ''}
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!activeSeat ? 'opacity-40 cursor-not-allowed' : ''} ${selInfo.status === 'available' ? 'bg-emerald-600 text-white' : 'bg-zinc-800 hover:bg-emerald-600 text-white'}">
+            Clear / Available
+          </button>
+        </div>
+      `;
+    }
+
+    function onMemberCalendarDayTap(dateStr) {
+      memberSelectedCalDate = dateStr;
+      const seat = state.players.find(p => p.id === selectedMemberSeatId && !isSeatVacant(p));
+      if (!seat) {
+        renderMemberPortal();
+        showToast('Select your name & seat first to mark dates');
+        return;
+      }
+
+      const noteInput = document.getElementById('memberNoteInput').value.trim();
+      const existing = getSeatStatusOnDate(seat, dateStr);
+
+      if (!state.availability[dateStr]) state.availability[dateStr] = {};
+
+      if (memberTapMode !== 'available' && existing.status === memberTapMode && (existing.note || '') === noteInput) {
+        delete state.availability[dateStr][seat.id];
+        saveState();
+        renderMemberPortal();
+        showToast(`Cleared ${formatDateUK(dateStr)} — back to Available`);
+        return;
+      }
+
+      if (memberTapMode === 'available' && !noteInput) {
+        delete state.availability[dateStr][seat.id];
+      } else {
+        state.availability[dateStr][seat.id] = { status: memberTapMode, note: noteInput };
+      }
+
+      saveState();
+      renderMemberPortal();
+      const label = memberTapMode === 'away' ? 'Away / Holiday' : memberTapMode === 'tentative' ? 'Tentative' : 'Available';
+      showToast(`${seat.name} marked ${label} on ${formatDateUK(dateStr)}`);
+    }
+
+    function onMemberSeatChange(seatId) {
+      selectedMemberSeatId = seatId;
+      renderMemberPortal();
+    }
+
+    function setMemberDateStatus(dateStr, status) {
+      memberSelectedCalDate = dateStr;
+      const seat = state.players.find(p => p.id === selectedMemberSeatId && !isSeatVacant(p));
+      if (!seat) {
+        showToast('Please select your name from the dropdown first');
+        return;
+      }
+      const note = document.getElementById('memberNoteInput').value.trim();
+      if (!state.availability[dateStr]) state.availability[dateStr] = {};
+      if (status === 'available' && !note) {
+        delete state.availability[dateStr][seat.id];
+      } else {
+        state.availability[dateStr][seat.id] = { status, note };
+      }
+      saveState();
+      renderMemberPortal();
+      showToast(`Saved: ${seat.name} marked ${status} for ${formatDateUK(dateStr)}`);
+    }
+
+    // ==================== 1. DIARY & EVENTS ====================
+    function setDiaryFilter(filter) {
+      diaryFilter = filter;
+      ['all', 'jobs', 'rehearsals'].forEach(f => {
+        const btn = document.getElementById(`filter-${f}`);
+        if (f === filter) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-black mb-logo-text';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-zinc-100 text-zinc-700 hover:bg-zinc-200';
+        }
+      });
+      renderDiary();
+    }
+
+    function renderDiary() {
+      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date));
+      const totalChairs = state.players.length;
+      const vacantChairs = state.players.filter(isSeatVacant).length;
+      const jobEvents = sortedEvents.filter(e => e.isJob);
+
+      let totalUnfilledGaps = 0;
+      let totalDepsBooked = 0;
+      jobEvents.forEach(job => {
+        const jobDeps = state.depAssignments[job.id] || {};
+        state.players.forEach(p => {
+          const st = getSeatStatusOnDate(p, job.date).status;
+          const hasDep = jobDeps[p.id] && jobDeps[p.id].name;
+          if (hasDep) totalDepsBooked++;
+          if ((st === 'away' || st === 'vacant' || st === 'tentative') && !hasDep) {
+            totalUnfilledGaps++;
+          }
+        });
+      });
+
+      document.getElementById('diaryStatsRow').innerHTML = `
+        <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Diary Dates</div>
+          <div class="text-2xl font-extrabold text-zinc-950 mt-1">${sortedEvents.length}</div>
+          <div class="text-xs text-zinc-500 mt-0.5">${jobEvents.length} on Formation &amp; Dep board</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Filled Band Chairs</div>
+          <div class="text-2xl font-extrabold text-emerald-700 mt-1">${totalChairs - vacantChairs} / ${totalChairs}</div>
+          <div class="text-xs text-zinc-500 mt-0.5">${vacantChairs} vacant (not available)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm">
+          <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider">Deps Allocated</div>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${totalDepsBooked}</div>
+          <div class="text-xs text-zinc-500 mt-0.5">Confirmed across upcoming jobs</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-rose-200 bg-rose-50/40 p-4 shadow-sm">
+          <div class="text-xs font-bold text-rose-700 uppercase tracking-wider">Open Job Gaps</div>
+          <div class="text-2xl font-extrabold text-rose-700 mt-1">${totalUnfilledGaps}</div>
+          <div class="text-xs text-rose-600 mt-0.5">Away, tentative, or vacant chairs</div>
+        </div>
+      `;
+
+      const filteredEvents = sortedEvents.filter(ev => {
+        if (diaryFilter === 'jobs') return ev.isJob;
+        if (diaryFilter === 'rehearsals') return !ev.isJob;
+        return true;
+      });
+
+      const listEl = document.getElementById('diaryEventsList');
+      if (filteredEvents.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-zinc-300 p-10 text-center space-y-3">
+            <h3 class="text-base font-extrabold text-zinc-950">No events or rehearsals in the diary yet</h3>
+            <p class="text-xs text-zinc-500 max-w-md mx-auto">Click <strong>+ Add Event / Rehearsal</strong> to add Middleton Band rehearsals, concerts, contests, and engagements.</p>
+            <button type="button" onclick="openEventModal()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold">
+              + Add Your First Event
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filteredEvents.map(ev => {
+        const jobDeps = state.depAssignments[ev.id] || {};
+        const mapUrl = getGoogleMapsUrl(ev);
+        let avail = 0, away = 0, tent = 0, vacant = 0, deps = 0, gaps = 0;
+
+        state.players.forEach(p => {
+          const st = getSeatStatusOnDate(p, ev.date).status;
+          const hasDep = jobDeps[p.id] && jobDeps[p.id].name;
+          if (st === 'available') avail++;
+          if (st === 'away') away++;
+          if (st === 'tentative') tent++;
+          if (st === 'vacant') vacant++;
+          if (hasDep) deps++;
+          if ((st === 'away' || st === 'vacant' || st === 'tentative') && !hasDep) gaps++;
+        });
+
+        const typeBadge = {
+          Rehearsal: 'bg-zinc-100 text-zinc-800',
+          Concert: 'bg-amber-100 text-amber-900',
+          Contest: 'bg-purple-100 text-purple-800',
+          Parade: 'bg-emerald-100 text-emerald-800',
+          Job: 'bg-indigo-100 text-indigo-800'
+        }[ev.type] || 'bg-zinc-100 text-zinc-800';
+
+        return `
+          <div class="bg-white rounded-2xl border border-zinc-200 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 hover:border-amber-400/70 transition">
+            <div class="flex items-start gap-4">
+              <div class="w-24 shrink-0 rounded-xl bg-black border border-amber-500/40 text-white text-center py-2.5 px-2 shadow-inner">
+                <div class="text-[11px] font-bold uppercase tracking-wider mb-logo-text">${getDayNameUK(ev.date)}</div>
+                <div class="text-xs sm:text-sm font-extrabold mt-0.5">${formatDateUK(ev.date)}</div>
+                <div class="text-[10px] text-zinc-300 mt-1 truncate">${escapeHtml(ev.time || 'TBC')}</div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${typeBadge}">${escapeHtml(ev.type)}</span>
+                  <button type="button" onclick="toggleEventJobFlag('${ev.id}')" title="Click to toggle Formation & Dep Board status"
+                    class="px-2.5 py-0.5 rounded-full text-xs font-bold transition ${ev.isJob ? 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200' : 'bg-zinc-100 text-zinc-500 hover:bg-zinc-200'}">
+                    ${ev.isJob ? 'On Dep Board' : '+ Add to Dep Board'}
+                  </button>
+                  <h3 class="text-base sm:text-lg font-extrabold text-zinc-950">${escapeHtml(ev.title)}</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-600">
+                  ${ev.venue ? `<span><strong>Venue:</strong> ${escapeHtml(ev.venue)}</span>` : ''}
+                  ${mapUrl ? `<a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-800 underline">Google Maps &nearr;</a>` : ''}
+                  ${ev.notes ? `<span><strong>Notes:</strong> ${escapeHtml(ev.notes)}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2 pt-3 lg:pt-0 border-t lg:border-t-0 border-zinc-100">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">${avail} Avail</span>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">${away} Away</span>
+                ${tent > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">${tent} Tent</span>` : ''}
+                ${vacant > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-700 border border-zinc-300">${vacant} Vacant</span>` : ''}
+                ${ev.isJob && deps > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">${deps} Dep</span>` : ''}
+                ${ev.isJob && gaps > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white">${gaps} Gaps</span>` : ''}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="jumpToFormationDate('${ev.date}')" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold transition">
+                  Checker &amp; Seats
+                </button>
+                <button type="button" onclick="jumpToDepJob('${ev.id}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
+                  Deps &amp; Job
+                </button>
+                <button type="button" onclick="openEventModal('${ev.id}')" class="px-2.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-amber-100 text-zinc-700 hover:text-amber-950 text-xs font-bold transition">
+                  Edit
+                </button>
+                <button type="button" onclick="deleteEvent('${ev.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold transition">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleEventJobFlag(eventId) {
+      const ev = state.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.isJob = !ev.isJob;
+      saveState();
+      renderDiary();
+      showToast(ev.isJob ? 'Added to Formation & Dep Board' : 'Removed from Formation & Dep Board');
+    }
+
+    function openEventModal(eventId = null, prefillDate = null) {
+      const heading = document.getElementById('eventModalHeading');
+      if (eventId) {
+        const ev = state.events.find(e => e.id === eventId);
+        if (!ev) return;
+        heading.textContent = 'Edit Band Event / Rehearsal';
+        document.getElementById('editEventId').value = ev.id;
+        document.getElementById('evTitle').value = ev.title;
+        document.getElementById('evDate').value = ev.date;
+        document.getElementById('evType').value = ev.type;
+        document.getElementById('evTime').value = ev.time || '';
+        document.getElementById('evVenue').value = ev.venue || '';
+        document.getElementById('evMapQuery').value = ev.mapQuery || '';
+        document.getElementById('evNotes').value = ev.notes || '';
+        document.getElementById('evIsJob').checked = !!ev.isJob;
+      } else {
+        heading.textContent = 'Add Band Event / Rehearsal';
+        document.getElementById('editEventId').value = '';
+        document.getElementById('evTitle').value = '';
+        document.getElementById('evDate').value = prefillDate || selectedFormationDate || new Date().toISOString().slice(0, 10);
+        document.getElementById('evType').value = prefillDate ? 'Concert' : 'Rehearsal';
+        document.getElementById('evTime').value = '';
+        document.getElementById('evVenue').value = '';
+        document.getElementById('evMapQuery').value = '';
+        document.getElementById('evNotes').value = '';
+        document.getElementById('evIsJob').checked = true;
+      }
+      openModal('eventModal');
+    }
+
+    function saveEventForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editEventId').value;
+      const payload = {
+        title: document.getElementById('evTitle').value.trim(),
+        date: document.getElementById('evDate').value,
+        type: document.getElementById('evType').value,
+        time: document.getElementById('evTime').value.trim(),
+        venue: document.getElementById('evVenue').value.trim(),
+        mapQuery: document.getElementById('evMapQuery').value.trim(),
+        notes: document.getElementById('evNotes').value.trim(),
+        isJob: document.getElementById('evIsJob').checked
+      };
+
+      if (editId) {
+        const idx = state.events.findIndex(ev => ev.id === editId);
+        if (idx !== -1) state.events[idx] = { ...state.events[idx], ...payload };
+        showToast('Event updated');
+      } else {
+        const newId = 'ev-' + Date.now();
+        state.events.push({ id: newId, ...payload });
+        selectedFormationDate = payload.date;
+        if (payload.isJob) selectedDepJobId = newId;
+        showToast('Event added to Middleton Band diary');
+      }
+
+      saveState();
+      closeModal('eventModal');
+      renderAll();
+    }
+
+    function deleteEvent(eventId) {
+      state.events = state.events.filter(e => e.id !== eventId);
+      delete state.depAssignments[eventId];
+      delete state.depOutreach[eventId];
+      saveState();
+      renderAll();
+      showToast('Event removed from diary');
+    }
+
+    // ==================== 2. AVAILABILITY & CHECKER + VISUAL FORMATION ====================
+    function shiftManagerCalendarMonth(delta) {
+      const dt = new Date(managerCalYear, managerCalMonth + delta, 1, 12, 0, 0);
+      managerCalYear = dt.getFullYear();
+      managerCalMonth = dt.getMonth();
+      renderManagerCalendarAndChecker();
+    }
+
+    function resetManagerCalendarToday() {
+      const now = new Date();
+      managerCalYear = now.getFullYear();
+      managerCalMonth = now.getMonth();
+      onFormationDateChange(now.toISOString().slice(0, 10));
+    }
+
+    function adjustCheckerTarget(delta) {
+      checkerTargetPlayers = Math.max(1, Math.min(50, (Number(checkerTargetPlayers) || 25) + delta));
+      document.getElementById('checkerTargetInput').value = checkerTargetPlayers;
+      renderManagerCalendarAndChecker();
+    }
+
+    function onCheckerTargetChange(val) {
+      checkerTargetPlayers = Math.max(1, Math.min(50, parseInt(val, 10) || 25));
+      document.getElementById('checkerTargetInput').value = checkerTargetPlayers;
+      renderManagerCalendarAndChecker();
+    }
+
+    function bookEventFromChecker() {
+      openEventModal(null, selectedFormationDate);
+    }
+
+    function renderManagerCalendarAndChecker() {
+      document.getElementById('managerCalMonthTitle').textContent = getMonthLabel(managerCalYear, managerCalMonth);
+      const cells = getMonthGridCells(managerCalYear, managerCalMonth);
+      const gridEl = document.getElementById('managerCalendarGrid');
+
+      gridEl.innerHTML = cells.map(cell => {
+        if (!cell) {
+          return `<div class="min-h-[64px] sm:min-h-[72px] rounded-xl bg-zinc-50/60"></div>`;
+        }
+        const dayEvents = state.events.filter(e => e.date === cell.iso);
+        let awayCount = 0;
+        let tentCount = 0;
+        state.players.forEach(p => {
+          if (isSeatVacant(p)) return;
+          const st = getSeatStatusOnDate(p, cell.iso).status;
+          if (st === 'away') awayCount++;
+          if (st === 'tentative') tentCount++;
+        });
+
+        const isSelected = cell.iso === selectedFormationDate;
+        const isToday = cell.iso === todayIso;
+        const totalAbsent = awayCount + tentCount;
+
+        let cardBorder = 'bg-white border-zinc-200 hover:border-amber-400';
+        if (awayCount >= 4) {
+          cardBorder = 'bg-rose-50/90 border-rose-300';
+        } else if (totalAbsent >= 2) {
+          cardBorder = 'bg-amber-50/80 border-amber-300';
+        }
+
+        const ring = isSelected ? 'ring-2 ring-amber-500 ring-offset-1 bg-amber-50/40' : '';
+
+        return `
+          <button type="button" onclick="onFormationDateChange('${cell.iso}')"
+            class="cal-day-btn min-h-[64px] sm:min-h-[74px] rounded-xl border p-1.5 flex flex-col justify-between text-left ${cardBorder} ${ring}">
+            <div class="w-full flex items-center justify-between gap-1">
+              <span class="text-xs font-extrabold ${isToday ? 'px-1.5 rounded-full bg-black mb-logo-text' : 'text-zinc-800'}">${cell.day}</span>
+              ${dayEvents.length > 0 ? `<span class="px-1 rounded bg-black mb-logo-text text-[9px] font-extrabold">${dayEvents.length} Ev</span>` : ''}
+            </div>
+            <div class="w-full space-y-0.5 mt-1">
+              ${dayEvents.length > 0 ? `<div class="text-[9px] font-bold text-zinc-900 truncate">${escapeHtml(dayEvents[0].title)}</div>` : ''}
+              ${awayCount > 0 ? `<div class="text-[9px] font-extrabold text-rose-700 bg-rose-100/90 px-1 rounded truncate">${awayCount} Away</div>` : ''}
+              ${tentCount > 0 ? `<div class="text-[9px] font-bold text-amber-900 bg-amber-100 px-1 rounded truncate">${tentCount} Tent</div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('checkerDateInput').value = selectedFormationDate;
+      document.getElementById('checkerTargetInput').value = checkerTargetPlayers;
+
+      let availCount = 0;
+      let awayPlayers = [];
+      let tentPlayers = [];
+      let vacantCount = 0;
+
+      state.players.forEach(p => {
+        const info = getSeatStatusOnDate(p, selectedFormationDate);
+        if (info.status === 'available') availCount++;
+        else if (info.status === 'away') awayPlayers.push({ seat: p, note: info.note });
+        else if (info.status === 'tentative') tentPlayers.push({ seat: p, note: info.note });
+        else if (info.status === 'vacant') vacantCount++;
+      });
+
+      const target = Number(checkerTargetPlayers) || 25;
+      const diff = availCount - target;
+      const existingEvents = state.events.filter(e => e.date === selectedFormationDate);
+
+      let verdictClass = 'bg-emerald-50 border-emerald-400 text-emerald-950';
+      let verdictBadge = 'bg-emerald-600 text-white';
+      let verdictTitle = 'Ready to Book — Target Met';
+      let verdictText = `${availCount} regular players available vs target of ${target} (+${diff} spare). ${awayPlayers.length} away, ${tentPlayers.length} tentative, ${vacantCount} vacant.`;
+
+      if (availCount < target && availCount + tentPlayers.length >= target) {
+        verdictClass = 'bg-amber-50 border-amber-400 text-amber-950';
+        verdictBadge = 'bg-amber-500 text-black';
+        verdictTitle = 'Borderline — Confirm Tentative / 1–2 Deps';
+        verdictText = `${availCount} confirmed available (${target - availCount} short of ${target}), with ${tentPlayers.length} tentative and ${awayPlayers.length} away.`;
+      } else if (availCount < target) {
+        verdictClass = 'bg-rose-50 border-rose-400 text-rose-950';
+        verdictBadge = 'bg-rose-600 text-white';
+        verdictTitle = 'Short-Handed — Deps Required';
+        verdictText = `Only ${availCount} regular players available (${target - availCount} short of target ${target}). ${awayPlayers.length} away, ${tentPlayers.length} tentative, ${vacantCount} vacant.`;
+      }
+
+      document.getElementById('checkerVerdictBox').className = `rounded-2xl p-4 border-2 space-y-1.5 ${verdictClass}`;
+      document.getElementById('checkerVerdictBox').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${verdictBadge}">${verdictTitle}</span>
+          <span class="text-xs font-extrabold">${getDayNameUK(selectedFormationDate)} ${formatDateUK(selectedFormationDate)}</span>
+        </div>
+        <p class="text-xs font-semibold leading-relaxed">${verdictText}</p>
+        ${existingEvents.length ? `<div class="text-[11px] font-extrabold text-zinc-800 pt-1">Already in Diary: ${escapeHtml(existingEvents.map(e => e.title).join(' • '))}</div>` : ''}
+      `;
+
+      const secGrid = document.getElementById('checkerSectionsGrid');
+      secGrid.innerHTML = FORMATION_ROWS.map(row => {
+        const seats = state.players.filter(p => p.row === row.id);
+        const total = seats.length;
+        const avail = seats.filter(s => getSeatStatusOnDate(s, selectedFormationDate).status === 'available').length;
+        const away = seats.filter(s => getSeatStatusOnDate(s, selectedFormationDate).status === 'away').length;
+        const tent = seats.filter(s => getSeatStatusOnDate(s, selectedFormationDate).status === 'tentative').length;
+
+        let pillStyle = 'bg-emerald-50 border-emerald-200 text-emerald-900';
+        let countBadge = 'bg-emerald-600 text-white';
+        if (avail === 0 && total > 0) {
+          pillStyle = 'bg-rose-50 border-rose-300 text-rose-950';
+          countBadge = 'bg-rose-600 text-white';
+        } else if (avail < total) {
+          pillStyle = 'bg-amber-50/70 border-amber-300 text-zinc-900';
+          countBadge = 'bg-amber-500 text-black';
+        }
+
+        return `
+          <div class="p-2.5 rounded-xl border ${pillStyle} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold truncate">${escapeHtml(row.label)}</div>
+              <div class="text-[10px] text-zinc-600">
+                ${away > 0 ? `${away} Away` : ''}${away > 0 && tent > 0 ? ' • ' : ''}${tent > 0 ? `${tent} Tent` : ''}${away === 0 && tent === 0 && avail < total ? 'Vacant chair(s)' : ''}${avail === total ? 'Full section' : ''}
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-xs font-black shrink-0 ${countBadge}">${avail}/${total}</span>
+          </div>
+        `;
+      }).join('');
+
+      const absListEl = document.getElementById('checkerAbsencesList');
+      const combinedAbsences = [
+        ...awayPlayers.map(x => ({ ...x, type: 'away' })),
+        ...tentPlayers.map(x => ({ ...x, type: 'tentative' }))
+      ];
+
+      if (combinedAbsences.length === 0) {
+        absListEl.innerHTML = `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">No filled players are marked Away or Tentative on ${formatDateUK(selectedFormationDate)}.</div>`;
+      } else {
+        absListEl.innerHTML = combinedAbsences.map(item => `
+          <div class="p-2.5 rounded-xl border ${item.type === 'away' ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-zinc-950 truncate">${escapeHtml(item.seat.name)} <span class="font-normal text-zinc-600">(${escapeHtml(item.seat.chair)})</span></div>
+              ${item.note ? `<div class="text-[11px] text-zinc-600 truncate">Note: "${escapeHtml(item.note)}"</div>` : ''}
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0 ${item.type === 'away' ? 'bg-rose-600 text-white' : 'bg-amber-500 text-black'}">
+              ${item.type === 'away' ? 'Away' : 'Tentative'}
+            </span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderFormation() {
+      renderManagerCalendarAndChecker();
+
+      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date));
+      const eventSelect = document.getElementById('formationEventSelect');
+      eventSelect.innerHTML = `<option value="">-- Custom Date (${formatDateUK(selectedFormationDate)}) --</option>` +
+        sortedEvents.map(ev => `<option value="${ev.id}" ${ev.date === selectedFormationDate ? 'selected' : ''}>${formatDateUK(ev.date)} — ${escapeHtml(ev.title)}</option>`).join('');
+
+      document.getElementById('formationDateInput').value = selectedFormationDate;
+
+      const matchingEvents = sortedEvents.filter(e => e.date === selectedFormationDate);
+      document.getElementById('formationActiveEventBadge').textContent = matchingEvents.length
+        ? `${formatDateUK(selectedFormationDate)} • ${matchingEvents.map(e => e.title).join(' & ')}`
+        : `${formatDateUK(selectedFormationDate)} • Proposed / Custom Date`;
+
+      let availCount = 0, awayCount = 0, tentCount = 0, vacantCount = 0;
+      state.players.forEach(p => {
+        const st = getSeatStatusOnDate(p, selectedFormationDate).status;
+        if (st === 'available') availCount++;
+        if (st === 'away') awayCount++;
+        if (st === 'tentative') tentCount++;
+        if (st === 'vacant') vacantCount++;
+      });
+
+      document.getElementById('formationDateSummary').innerHTML = `
+        <span class="text-emerald-700">${availCount} Available</span> &bull;
+        <span class="text-rose-700">${awayCount} Away</span> &bull;
+        <span class="text-amber-700">${tentCount} Tentative</span> &bull;
+        <span class="text-zinc-600">${vacantCount} Vacant</span>
+      `;
+
+      const container = document.getElementById('formationGridContainer');
+      container.innerHTML = FORMATION_ROWS.map(row => {
+        const seats = state.players.filter(p => p.row === row.id);
+        if (seats.length === 0) return '';
+        return `
+          <div class="space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-logo-text px-1">${row.label}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+              ${seats.map(seat => renderFormationSeatCard(seat, selectedFormationDate, false, null)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFormationSeatCard(seat, dateStr, isJobBoard, jobId) {
+      const info = getSeatStatusOnDate(seat, dateStr);
+      const st = info.status;
+      const vacant = st === 'vacant';
+      const jobDeps = isJobBoard && jobId ? (state.depAssignments[jobId] || {}) : {};
+      const assignedDep = jobDeps[seat.id];
+      const hasDep = !!(assignedDep && assignedDep.name);
+
+      let cardStyle = 'bg-emerald-50 border-emerald-300 text-zinc-950';
+      let badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white">Available</span>`;
+
+      if (hasDep) {
+        cardStyle = 'bg-indigo-50 border-indigo-400 text-zinc-950 ring-2 ring-indigo-400/50';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white">Dep Covered</span>`;
+      } else if (st === 'away') {
+        cardStyle = 'bg-rose-50 border-rose-300 text-zinc-950';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-600 text-white">Away</span>`;
+      } else if (st === 'tentative') {
+        cardStyle = 'bg-amber-50 border-amber-300 text-zinc-950';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500 text-black">Tentative</span>`;
+      } else if (vacant) {
+        cardStyle = 'bg-zinc-200/95 border-zinc-400 text-zinc-800';
+        badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-zinc-800 text-white">Not Available</span>`;
+      }
+
+      const clickHandler = isJobBoard
+        ? `openAssignDepModal('${jobId}', '${seat.id}')`
+        : `openSeatActionModal('${seat.id}')`;
+
+      return `
+        <button type="button" onclick="${clickHandler}" class="seat-card text-left rounded-2xl border-2 p-3 flex flex-col justify-between min-h-[104px] ${cardStyle}">
+          <div class="flex items-start justify-between gap-1.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-tight text-zinc-700 leading-tight">${escapeHtml(seat.chair)}</span>
+            ${badgeHtml}
+          </div>
+          <div class="mt-2">
+            <div class="text-xs sm:text-sm font-extrabold leading-snug ${vacant ? 'text-zinc-600 italic' : 'text-zinc-950'}">
+              ${vacant ? 'Vacant Position' : escapeHtml(seat.name)}
+            </div>
+            ${hasDep ? `
+              <div class="mt-1 px-2 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold truncate">
+                Dep: ${escapeHtml(assignedDep.name)}
+              </div>
+            ` : (info.note ? `<div class="text-[11px] text-zinc-600 mt-0.5 truncate">${escapeHtml(info.note)}</div>` : '')}
+          </div>
+        </button>
+      `;
+    }
+
+    function onFormationEventPick(eventId) {
+      if (!eventId) return;
+      const ev = state.events.find(e => e.id === eventId);
+      if (ev) {
+        onFormationDateChange(ev.date);
+      }
+    }
+
+    function onFormationDateChange(newDate) {
+      if (!newDate) return;
+      selectedFormationDate = newDate;
+      if (newDate.includes('-')) {
+        const dt = new Date(newDate + 'T12:00:00');
+        managerCalYear = dt.getFullYear();
+        managerCalMonth = dt.getMonth();
+      }
+      renderFormation();
+    }
+
+    function openSeatActionModal(seatId) {
+      const seat = state.players.find(p => p.id === seatId);
+      if (!seat) return;
+      modalSeatId = seatId;
+      const info = getSeatStatusOnDate(seat, selectedFormationDate);
+
+      document.getElementById('seatModalChair').textContent = seat.chair;
+      document.getElementById('seatModalDateLabel').textContent = `Date: ${formatDateUK(selectedFormationDate)}`;
+      document.getElementById('seatModalPlayerName').value = seat.name || '';
+      document.getElementById('seatModalPlayerPhone').value = seat.phone || '';
+      document.getElementById('seatModalPlayerEmail').value = seat.email || '';
+      document.getElementById('seatModalNote').value = info.status === 'vacant' ? '' : (info.note || '');
+
+      const vacant = isSeatVacant(seat);
+      document.getElementById('seatModalVacantNotice').classList.toggle('hidden', !vacant);
+      selectSeatModalStatus(vacant ? 'available' : info.status);
+      openModal('seatActionModal');
+    }
+
+    function selectSeatModalStatus(status) {
+      modalSeatStatus = status;
+      ['available', 'away', 'tentative'].forEach(st => {
+        const btn = document.getElementById(`statusBtn-${st}`);
+        if (st === status) {
+          if (st === 'available') btn.className = 'py-2.5 px-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs font-extrabold';
+          if (st === 'away') btn.className = 'py-2.5 px-2 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs font-extrabold';
+          if (st === 'tentative') btn.className = 'py-2.5 px-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-black text-xs font-extrabold';
+        } else {
+          btn.className = 'py-2.5 px-2 rounded-xl border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50 text-xs font-bold';
+        }
+      });
+    }
+
+    function saveSeatActionModal() {
+      const seat = state.players.find(p => p.id === modalSeatId);
+      if (!seat) return;
+      seat.name = document.getElementById('seatModalPlayerName').value.trim();
+      seat.phone = document.getElementById('seatModalPlayerPhone').value.trim();
+      seat.email = document.getElementById('seatModalPlayerEmail').value.trim();
+      const note = document.getElementById('seatModalNote').value.trim();
+
+      if (!state.availability[selectedFormationDate]) {
+        state.availability[selectedFormationDate] = {};
+      }
+
+      if (isSeatVacant(seat) || (modalSeatStatus === 'available' && !note)) {
+        delete state.availability[selectedFormationDate][seat.id];
+      } else {
+        state.availability[selectedFormationDate][seat.id] = { status: modalSeatStatus, note };
+      }
+
+      saveState();
+      closeModal('seatActionModal');
+      renderFormation();
+      showToast(isSeatVacant(seat) ? `${seat.chair} saved as Vacant — Not Available` : `Updated ${seat.name}`);
+    }
+
+    // ==================== 3. FORMATION & DEP ALLOCATION ====================
+    function renderJobsAndDeps() {
+      const jobEvents = [...state.events].filter(e => e.isJob).sort((a, b) => a.date.localeCompare(b.date));
+      const selectEl = document.getElementById('depJobSelect');
+
+      if (jobEvents.length === 0) {
+        selectEl.innerHTML = `<option value="">No jobs on Dep Board yet</option>`;
+        document.getElementById('depJobTitle').textContent = 'No Jobs Selected';
+        document.getElementById('depJobMeta').textContent = 'Add an event in Diary & Events (or toggle "+ Add to Dep Board") to allocate deps.';
+        document.getElementById('depJobLocationBar').innerHTML = '';
+        document.getElementById('depFormationContainer').innerHTML = '';
+        document.getElementById('depQueueList').innerHTML = `<p class="text-xs text-zinc-500">No active job selected.</p>`;
+        document.getElementById('depGapBadge').textContent = '0 Gaps';
+        document.getElementById('depOutreachCountBadge').textContent = '0 Logged';
+        document.getElementById('depOutreachList').innerHTML = `<p class="text-xs text-zinc-500">Select a job above to log dep outreach.</p>`;
+        return;
+      }
+
+      if (!jobEvents.some(j => j.id === selectedDepJobId)) {
+        selectedDepJobId = jobEvents[0].id;
+      }
+
+      selectEl.innerHTML = jobEvents.map(j =>
+        `<option value="${j.id}" ${j.id === selectedDepJobId ? 'selected' : ''}>${formatDateUK(j.date)} — ${escapeHtml(j.title)}</option>`
+      ).join('');
+
+      const activeJob = jobEvents.find(j => j.id === selectedDepJobId);
+      document.getElementById('depJobTitle').textContent = activeJob.title;
+      document.getElementById('depJobMeta').textContent = `${getDayNameUK(activeJob.date)} ${formatDateUK(activeJob.date)}${activeJob.time ? ` • ${activeJob.time}` : ''}${activeJob.notes ? ` • ${activeJob.notes}` : ''}`;
+
+      const mapUrl = getGoogleMapsUrl(activeJob);
+      const locationBar = document.getElementById('depJobLocationBar');
+      locationBar.innerHTML = `
+        ${activeJob.venue ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs font-semibold">Venue: ${escapeHtml(activeJob.venue)}</span>` : ''}
+        ${activeJob.mapQuery && !/^https?:\/\//i.test(activeJob.mapQuery) ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900 text-zinc-300 border border-zinc-700 text-xs">${escapeHtml(activeJob.mapQuery)}</span>` : ''}
+        ${mapUrl ? `
+          <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+            Open in Google Maps &nearr;
+          </a>
+        ` : ''}
+        <button type="button" onclick="openEventModal('${activeJob.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-amber-300 border border-amber-500/30 text-xs font-bold transition">
+          ${mapUrl || activeJob.venue ? 'Edit Venue / Map' : '+ Add Location / Map'}
+        </button>
+      `;
+
+      const container = document.getElementById('depFormationContainer');
+      container.innerHTML = FORMATION_ROWS.map(row => {
+        const seats = state.players.filter(p => p.row === row.id);
+        if (seats.length === 0) return '';
+        return `
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider mb-logo-text px-1">${row.label}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2">
+              ${seats.map(seat => renderFormationSeatCard(seat, activeJob.date, true, activeJob.id)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const jobDeps = state.depAssignments[activeJob.id] || {};
+      const gapSeats = state.players.filter(seat => {
+        const st = getSeatStatusOnDate(seat, activeJob.date).status;
+        const hasDep = jobDeps[seat.id] && jobDeps[seat.id].name;
+        return st === 'away' || st === 'vacant' || st === 'tentative' || hasDep;
+      });
+
+      const unfilledCount = gapSeats.filter(seat => !(jobDeps[seat.id] && jobDeps[seat.id].name)).length;
+      document.getElementById('depGapBadge').textContent = `${unfilledCount} Unfilled Gap${unfilledCount === 1 ? '' : 's'}`;
+
+      const queueEl = document.getElementById('depQueueList');
+      if (gapSeats.length === 0) {
+        queueEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+            Full Middleton Band lineup available! No gaps or vacancies for this job.
+          </div>
+        `;
+      } else {
+        queueEl.innerHTML = gapSeats.map(seat => {
+          const info = getSeatStatusOnDate(seat, activeJob.date);
+          const assignedDep = jobDeps[seat.id];
+          const hasDep = assignedDep && assignedDep.name;
+
+          return `
+            <div class="p-3.5 rounded-xl border ${hasDep ? 'bg-indigo-50/70 border-indigo-200' : 'bg-rose-50/60 border-rose-200'} space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-zinc-950">${escapeHtml(seat.chair)}</div>
+                  <div class="text-xs text-zinc-600">
+                    ${info.status === 'vacant'
+                      ? '<span class="font-bold text-zinc-700">Vacant — Not Available</span>'
+                      : `${escapeHtml(seat.name)} (${info.status === 'away' ? 'Away' : 'Tentative'}${info.note ? `: ${escapeHtml(info.note)}` : ''})`}
+                  </div>
+                </div>
+                <button type="button" onclick="openAssignDepModal('${activeJob.id}', '${seat.id}')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-extrabold shrink-0 ${hasDep ? 'bg-indigo-600 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'}">
+                  ${hasDep ? 'Edit Dep' : '+ Assign Dep'}
+                </button>
+              </div>
+              ${hasDep ? `
+                <div class="text-xs bg-white rounded-lg px-2.5 py-1.5 border border-indigo-200 text-indigo-950">
+                  <strong>Dep:</strong> ${escapeHtml(assignedDep.name)} ${assignedDep.contact ? `<span class="text-zinc-500">(${escapeHtml(assignedDep.contact)})</span>` : ''}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderDepOutreachLog(activeJob.id);
+    }
+
+    function renderDepOutreachLog(jobId) {
+      const poolSelect = document.getElementById('outreachPoolSelect');
+      const outreachItems = state.depOutreach[jobId] || [];
+
+      if (poolSelect) {
+        poolSelect.innerHTML = `<option value="">-- Pick from Friends of Middleton Band or type below --</option>` +
+          state.depPool.map(d => {
+            const alreadyLogged = outreachItems.find(o => o.name.toLowerCase() === d.name.toLowerCase());
+            const tag = alreadyLogged ? ` [ALREADY LOGGED: ${alreadyLogged.status.toUpperCase()}]` : '';
+            return `<option value="${d.id}">${escapeHtml(d.name)} (${escapeHtml(d.instrument)})${tag}</option>`;
+          }).join('');
+      }
+
+      document.getElementById('depOutreachCountBadge').textContent = `${outreachItems.length} Logged`;
+      const listEl = document.getElementById('depOutreachList');
+
+      if (outreachItems.length === 0) {
+        listEl.innerHTML = `<div class="p-3 rounded-xl bg-zinc-50 border border-dashed border-zinc-200 text-xs text-zinc-500 text-center">No deps logged as approached for this event yet.</div>`;
+        return;
+      }
+
+      const statusMeta = {
+        asked: { label: 'Asked — Awaiting Reply', badge: 'bg-amber-100 text-amber-900 border-amber-300', card: 'bg-amber-50/50 border-amber-200' },
+        available: { label: 'Available', badge: 'bg-emerald-100 text-emerald-800 border-emerald-300', card: 'bg-emerald-50/50 border-emerald-200' },
+        confirmed: { label: 'Confirmed', badge: 'bg-indigo-100 text-indigo-800 border-indigo-300', card: 'bg-indigo-50/50 border-indigo-200' },
+        unavailable: { label: 'Unavailable', badge: 'bg-rose-100 text-rose-800 border-rose-300', card: 'bg-rose-50/40 border-rose-200' }
+      };
+
+      listEl.innerHTML = outreachItems.map(item => {
+        const meta = statusMeta[item.status] || statusMeta.asked;
+        return `
+          <div class="p-3 rounded-xl border ${meta.card} space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-zinc-950">${escapeHtml(item.name)}</div>
+                <div class="text-[11px] text-zinc-600">
+                  ${item.instrument ? `<span class="font-semibold">${escapeHtml(item.instrument)}</span>` : ''}
+                  ${item.note ? `${item.instrument ? ' &bull; ' : ''}${escapeHtml(item.note)}` : ''}
+                </div>
+                ${item.loggedAt ? `<div class="text-[10px] text-zinc-400 mt-0.5">Logged: ${escapeHtml(item.loggedAt)}</div>` : ''}
+              </div>
+              <button type="button" onclick="deleteDepOutreachEntry('${jobId}', '${item.id}')" class="text-xs font-bold text-zinc-400 hover:text-rose-600 px-1" title="Remove log entry">&times;</button>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <select onchange="updateDepOutreachStatus('${jobId}', '${item.id}', this.value)" class="rounded-lg border ${meta.badge} px-2 py-1 text-[11px] font-extrabold focus:outline-none">
+                <option value="asked" ${item.status === 'asked' ? 'selected' : ''}>Asked — Awaiting Reply</option>
+                <option value="available" ${item.status === 'available' ? 'selected' : ''}>Available</option>
+                <option value="confirmed" ${item.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="unavailable" ${item.status === 'unavailable' ? 'selected' : ''}>Unavailable</option>
+              </select>
+              ${(item.status === 'available' || item.status === 'confirmed') ? `
+                <button type="button" onclick="quickAssignFromOutreach('${jobId}', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold">
+                  Put in Seat &rarr;
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fillOutreachFromPool(depId) {
+      if (!depId) return;
+      const dep = state.depPool.find(d => d.id === depId);
+      if (!dep) return;
+      document.getElementById('outreachNameInput').value = dep.name;
+      document.getElementById('outreachInstrumentInput').value = dep.instrument || '';
+    }
+
+    function addDepOutreachEntry(e) {
+      e.preventDefault();
+      if (!selectedDepJobId) return;
+      const name = document.getElementById('outreachNameInput').value.trim();
+      const instrument = document.getElementById('outreachInstrumentInput').value.trim();
+      const status = document.getElementById('outreachStatusInput').value;
+      const note = document.getElementById('outreachByInput').value.trim();
+      if (!name) return;
+
+      if (!state.depOutreach[selectedDepJobId]) {
+        state.depOutreach[selectedDepJobId] = [];
+      }
+
+      const existing = state.depOutreach[selectedDepJobId].find(o => o.name.toLowerCase() === name.toLowerCase());
+      const stamp = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+      if (existing) {
+        existing.status = status;
+        if (instrument) existing.instrument = instrument;
+        if (note) existing.note = note;
+        existing.loggedAt = `Updated ${stamp}`;
+        showToast(`Updated existing log for ${name} (already approached)`);
+      } else {
+        state.depOutreach[selectedDepJobId].unshift({
+          id: `out-${Date.now()}`,
+          name,
+          instrument,
+          status,
+          note,
+          loggedAt: stamp
+        });
+        showToast(`Logged approach to ${name}`);
+      }
+
+      document.getElementById('outreachPoolSelect').value = '';
+      document.getElementById('outreachNameInput').value = '';
+      document.getElementById('outreachInstrumentInput').value = '';
+      document.getElementById('outreachByInput').value = '';
+
+      saveState();
+      renderDepOutreachLog(selectedDepJobId);
+    }
+
+    function updateDepOutreachStatus(jobId, entryId, newStatus) {
+      const list = state.depOutreach[jobId] || [];
+      const item = list.find(o => o.id === entryId);
+      if (!item) return;
+      item.status = newStatus;
+      item.loggedAt = `Updated ${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`;
+      saveState();
+      renderDepOutreachLog(jobId);
+      showToast(`${item.name} marked as ${newStatus}`);
+    }
+
+    function deleteDepOutreachEntry(jobId, entryId) {
+      if (!state.depOutreach[jobId]) return;
+      state.depOutreach[jobId] = state.depOutreach[jobId].filter(o => o.id !== entryId);
+      saveState();
+      renderDepOutreachLog(jobId);
+      showToast('Outreach entry removed');
+    }
+
+    function quickAssignFromOutreach(jobId, entryId) {
+      const item = (state.depOutreach[jobId] || []).find(o => o.id === entryId);
+      const job = state.events.find(e => e.id === jobId);
+      if (!item || !job) return;
+
+      const jobDeps = state.depAssignments[jobId] || {};
+      const openSeat = state.players.find(seat => {
+        const info = getSeatStatusOnDate(seat, job.date);
+        const alreadyCovered = jobDeps[seat.id] && jobDeps[seat.id].name;
+        return (info.status === 'away' || info.status === 'vacant' || info.status === 'tentative') && !alreadyCovered;
+      }) || state.players[0];
+
+      if (!openSeat) return;
+      openAssignDepModal(jobId, openSeat.id);
+      document.getElementById('assignDepNameInput').value = item.name;
+      const poolMatch = state.depPool.find(d => d.name.toLowerCase() === item.name.toLowerCase());
+      if (poolMatch) {
+        document.getElementById('assignDepContactInput').value = [poolMatch.phone, poolMatch.email, poolMatch.contact].filter(Boolean).join(' • ');
+      } else if (item.note) {
+        document.getElementById('assignDepContactInput').value = item.note;
+      }
+    }
+
+    function onDepJobChange(jobId) {
+      selectedDepJobId = jobId;
+      renderJobsAndDeps();
+    }
+
+    function openAssignDepModal(eventId, seatId) {
+      const ev = state.events.find(e => e.id === eventId);
+      const seat = state.players.find(p => p.id === seatId);
+      if (!ev || !seat) return;
+
+      modalDepEventId = eventId;
+      modalDepSeatId = seatId;
+
+      const info = getSeatStatusOnDate(seat, ev.date);
+      const existingDep = (state.depAssignments[eventId] || {})[seatId];
+
+      document.getElementById('assignDepHeading').textContent = `Dep for ${seat.chair}`;
+      document.getElementById('assignDepSubheading').textContent = `${ev.title} (${formatDateUK(ev.date)}) • Seat: ${isSeatVacant(seat) ? 'Vacant' : seat.name} (${info.status})`;
+
+      const poolSelect = document.getElementById('assignDepPoolSelect');
+      const outreachList = state.depOutreach[eventId] || [];
+      poolSelect.innerHTML = `<option value="">-- Enter custom dep below or pick from Friends of Middleton Band --</option>` +
+        state.depPool.map(d => {
+          const contactParts = [d.phone, d.email, d.contact].filter(Boolean).join(' • ');
+          const logged = outreachList.find(o => o.name.toLowerCase() === d.name.toLowerCase());
+          const statusTag = logged ? ` [${logged.status.toUpperCase()}]` : '';
+          return `<option value="${d.id}">${escapeHtml(d.name)} (${escapeHtml(d.instrument)}${contactParts ? ` — ${escapeHtml(contactParts)}` : ''})${statusTag}</option>`;
+        }).join('');
+
+      document.getElementById('assignDepNameInput').value = existingDep?.name || '';
+      document.getElementById('assignDepContactInput').value = existingDep?.contact || '';
+      document.getElementById('saveDepToPoolCheck').checked = false;
+
+      openModal('assignDepModal');
+    }
+
+    function fillDepFromPool(depId) {
+      if (!depId) return;
+      const dep = state.depPool.find(d => d.id === depId);
+      if (!dep) return;
+      document.getElementById('assignDepNameInput').value = dep.name;
+      const parts = [dep.phone, dep.email, dep.contact].filter(Boolean);
+      document.getElementById('assignDepContactInput').value = parts.join(' • ');
+    }
+
+    function saveDepAssignment() {
+      const eventId = modalDepEventId;
+      const seatId = modalDepSeatId;
+      const name = document.getElementById('assignDepNameInput').value.trim();
+      const contact = document.getElementById('assignDepContactInput').value.trim();
+      const saveToPool = document.getElementById('saveDepToPoolCheck').checked;
+
+      if (!name) {
+        showToast('Please enter a dep player name');
+        return;
+      }
+
+      if (!state.depAssignments[eventId]) {
+        state.depAssignments[eventId] = {};
+      }
+      state.depAssignments[eventId][seatId] = { name, contact };
+
+      if (!state.depOutreach[eventId]) {
+        state.depOutreach[eventId] = [];
+      }
+      const seat = state.players.find(p => p.id === seatId);
+      const existingOutreach = state.depOutreach[eventId].find(o => o.name.toLowerCase() === name.toLowerCase());
+      const stamp = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      if (existingOutreach) {
+        existingOutreach.status = 'confirmed';
+        existingOutreach.loggedAt = `Confirmed ${stamp}`;
+      } else {
+        state.depOutreach[eventId].unshift({
+          id: `out-${Date.now()}`,
+          name,
+          instrument: seat ? seat.chair : '',
+          status: 'confirmed',
+          note: contact,
+          loggedAt: `Confirmed ${stamp}`
+        });
+      }
+
+      if (saveToPool && name) {
+        state.depPool.push({
+          id: `dep-${Date.now()}`,
+          name,
+          instrument: seat ? seat.chair : 'Brass / Percussion',
+          phone: '',
+          email: '',
+          contact
+        });
+      }
+
+      saveState();
+      closeModal('assignDepModal');
+      renderJobsAndDeps();
+      showToast(`Assigned dep: ${name}`);
+    }
+
+    function clearDepAssignment() {
+      if (state.depAssignments[modalDepEventId]) {
+        delete state.depAssignments[modalDepEventId][modalDepSeatId];
+      }
+      saveState();
+      closeModal('assignDepModal');
+      renderJobsAndDeps();
+      showToast('Dep assignment removed');
+    }
+
+    function copyDepSheetSummary() {
+      const job = state.events.find(e => e.id === selectedDepJobId);
+      if (!job) return;
+      const jobDeps = state.depAssignments[job.id] || {};
+      const mapUrl = getGoogleMapsUrl(job);
+      const lines = [
+        `MIDDLETON BAND (REGISTERED CHARITY NO: 1175298) — LINEUP & DEP SHEET`,
+        `Event: ${job.title}`,
+        `Date: ${getDayNameUK(job.date)} ${formatDateUK(job.date)}${job.time ? ` (${job.time})` : ''}`,
+        job.venue ? `Venue: ${job.venue}` : '',
+        mapUrl ? `Google Maps: ${mapUrl}` : '',
+        `----------------------------------------`
+      ].filter(Boolean);
+
+      FORMATION_ROWS.forEach(row => {
+        const seats = state.players.filter(p => p.row === row.id);
+        if (!seats.length) return;
+        lines.push(`\n[${row.label.toUpperCase()}]`);
+        seats.forEach(seat => {
+          const info = getSeatStatusOnDate(seat, job.date);
+          const dep = jobDeps[seat.id];
+          if (dep && dep.name) {
+            lines.push(`• ${seat.chair}: DEP — ${dep.name}${dep.contact ? ` (${dep.contact})` : ''} [Covering ${isSeatVacant(seat) ? 'Vacant' : seat.name}]`);
+          } else if (info.status === 'vacant') {
+            lines.push(`• ${seat.chair}: VACANT — GAP TO FILL`);
+          } else if (info.status === 'away') {
+            lines.push(`• ${seat.chair}: ${seat.name} — AWAY (GAP TO FILL)`);
+          } else if (info.status === 'tentative') {
+            lines.push(`• ${seat.chair}: ${seat.name} — TENTATIVE`);
+          } else {
+            lines.push(`• ${seat.chair}: ${seat.name} (Available)`);
+          }
+        });
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Lineup & Dep Sheet copied to clipboard');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==================== 4. POSITIONS, ROSTER & FRIENDS OF MIDDLETON BAND DEPS ====================
+    function renderRosterAndPool() {
+      document.getElementById('rosterSeatCountBadge').textContent = `${state.players.length} Positions`;
+
+      const sectionsContainer = document.getElementById('rosterSectionsContainer');
+      sectionsContainer.innerHTML = FORMATION_ROWS.map(row => {
+        const seats = state.players.filter(p => p.row === row.id);
+        return `
+          <div class="rounded-2xl border border-zinc-200 overflow-hidden">
+            <div class="px-4 py-2.5 bg-zinc-100 flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-zinc-800">${row.label} (${seats.length})</span>
+              <button type="button" onclick="openSeatEditorModal(null, '${row.id}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 text-zinc-900 border border-zinc-300 text-xs font-bold">
+                + Add Seat Here
+              </button>
+            </div>
+            <div class="divide-y divide-zinc-100">
+              ${seats.length === 0 ? `<div class="p-4 text-xs text-zinc-400">No seats in this row yet.</div>` : seats.map(seat => {
+                const vacant = isSeatVacant(seat);
+                return `
+                  <div class="p-3.5 space-y-2.5 hover:bg-zinc-50/70">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                      <div class="sm:col-span-4">
+                        <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-0.5">Position / Chair</label>
+                        <input type="text" value="${escapeHtml(seat.chair)}" onchange="inlineUpdateSeatField('${seat.id}', 'chair', this.value)"
+                          aria-label="Chair title" class="w-full rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-xs font-bold text-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                      <div class="sm:col-span-5">
+                        <label class="block text-[10px] font-bold uppercase text-zinc-400 mb-0.5">Regular Player (Blank = Vacant)</label>
+                        <input type="text" value="${escapeHtml(seat.name)}" placeholder="Vacant — Not Available" onchange="inlineUpdateSeatField('${seat.id}', 'name', this.value)"
+                          aria-label="Player name" class="w-full rounded-lg border ${vacant ? 'border-zinc-300 bg-zinc-100 italic text-zinc-600' : 'border-zinc-200 bg-white text-zinc-950 font-semibold'} px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                      <div class="sm:col-span-3 flex items-center justify-end gap-1 pt-3 sm:pt-4">
+                        <button type="button" onclick="moveSeatOrder('${seat.id}', -1)" title="Move left / up" class="px-2 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">&uarr;</button>
+                        <button type="button" onclick="moveSeatOrder('${seat.id}', 1)" title="Move right / down" class="px-2 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold">&darr;</button>
+                        <button type="button" onclick="openSeatEditorModal('${seat.id}')" class="px-2 py-1.5 rounded-lg bg-zinc-100 hover:bg-amber-100 text-zinc-700 text-xs font-bold">Edit</button>
+                        <button type="button" onclick="removeSeat('${seat.id}')" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold">&times;</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div>
+                        <input type="text" value="${escapeHtml(seat.phone || '')}" placeholder="Phone number (Management only)" onchange="inlineUpdateSeatField('${seat.id}', 'phone', this.value)"
+                          aria-label="Player phone" class="w-full rounded-lg border border-zinc-200 bg-zinc-50/70 px-2.5 py-1 text-xs text-zinc-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                      <div>
+                        <input type="email" value="${escapeHtml(seat.email || '')}" placeholder="Email address (Management only)" onchange="inlineUpdateSeatField('${seat.id}', 'email', this.value)"
+                          aria-label="Player email" class="w-full rounded-lg border border-zinc-200 bg-zinc-50/70 px-2.5 py-1 text-xs text-zinc-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const poolEl = document.getElementById('depPoolListContainer');
+      if (state.depPool.length === 0) {
+        poolEl.innerHTML = `<div class="p-4 rounded-xl bg-zinc-50 border border-dashed border-zinc-300 text-xs text-zinc-500 text-center">No Friends of Middleton Band deps added yet. Click <strong>+ Add Friend / Dep</strong> above to store deputy contacts.</div>`;
+      } else {
+        poolEl.innerHTML = state.depPool.map(d => `
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50 flex items-start justify-between gap-2">
+            <div class="space-y-0.5 min-w-0">
+              <div class="text-xs font-extrabold text-zinc-950">${escapeHtml(d.name)}</div>
+              <div class="text-[11px] font-semibold text-indigo-700">${escapeHtml(d.instrument)}</div>
+              ${d.phone ? `<div class="text-[11px] text-zinc-700"><strong>Tel:</strong> ${escapeHtml(d.phone)}</div>` : ''}
+              ${d.email ? `<div class="text-[11px] text-zinc-700 truncate"><strong>Email:</strong> ${escapeHtml(d.email)}</div>` : ''}
+              ${d.contact ? `<div class="text-[11px] text-zinc-500">${escapeHtml(d.contact)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="openDepPoolModal('${d.id}')" class="px-2 py-1 rounded-lg bg-white border border-zinc-200 hover:bg-indigo-50 text-xs font-bold text-zinc-700">Edit</button>
+              <button type="button" onclick="removePoolDep('${d.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-bold">&times;</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function inlineUpdateSeatField(seatId, field, value) {
+      const seat = state.players.find(p => p.id === seatId);
+      if (!seat) return;
+      seat[field] = value.trim();
+      saveState();
+      renderRosterAndPool();
+      showToast('Roster updated');
+    }
+
+    function moveSeatOrder(seatId, direction) {
+      const seat = state.players.find(p => p.id === seatId);
+      if (!seat) return;
+      const rowSeats = state.players.filter(p => p.row === seat.row);
+      const posInRow = rowSeats.findIndex(p => p.id === seatId);
+      const targetPos = posInRow + direction;
+      if (targetPos < 0 || targetPos >= rowSeats.length) return;
+
+      const swapSeat = rowSeats[targetPos];
+      const idxA = state.players.findIndex(p => p.id === seat.id);
+      const idxB = state.players.findIndex(p => p.id === swapSeat.id);
+      [state.players[idxA], state.players[idxB]] = [state.players[idxB], state.players[idxA]];
+
+      saveState();
+      renderRosterAndPool();
+    }
+
+    function openSeatEditorModal(seatId = null, defaultRow = 'front-cornets') {
+      const rowSelect = document.getElementById('seatRowInput');
+      rowSelect.innerHTML = FORMATION_ROWS.map(r => `<option value="${r.id}">${r.label}</option>`).join('');
+
+      if (seatId) {
+        const seat = state.players.find(p => p.id === seatId);
+        if (!seat) return;
+        document.getElementById('seatEditorHeading').textContent = 'Edit Position / Player';
+        document.getElementById('editSeatId').value = seat.id;
+        rowSelect.value = seat.row;
+        document.getElementById('seatChairInput').value = seat.chair;
+        document.getElementById('seatPlayerInput').value = seat.name;
+        document.getElementById('seatPhoneInput').value = seat.phone || '';
+        document.getElementById('seatEmailInput').value = seat.email || '';
+      } else {
+        document.getElementById('seatEditorHeading').textContent = 'Add Band Position / Seat';
+        document.getElementById('editSeatId').value = '';
+        rowSelect.value = defaultRow;
+        document.getElementById('seatChairInput').value = '';
+        document.getElementById('seatPlayerInput').value = '';
+        document.getElementById('seatPhoneInput').value = '';
+        document.getElementById('seatEmailInput').value = '';
+      }
+      openModal('seatEditorModal');
+    }
+
+    function saveSeatEditorForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editSeatId').value;
+      const row = document.getElementById('seatRowInput').value;
+      const chair = document.getElementById('seatChairInput').value.trim();
+      const name = document.getElementById('seatPlayerInput').value.trim();
+      const phone = document.getElementById('seatPhoneInput').value.trim();
+      const email = document.getElementById('seatEmailInput').value.trim();
+
+      if (editId) {
+        const seat = state.players.find(p => p.id === editId);
+        if (seat) {
+          seat.row = row;
+          seat.chair = chair;
+          seat.name = name;
+          seat.phone = phone;
+          seat.email = email;
+        }
+        showToast('Position updated');
+      } else {
+        state.players.push({
+          id: 'p-' + Date.now(),
+          row,
+          chair,
+          name,
+          phone,
+          email
+        });
+        showToast('New position added to formation');
+      }
+
+      saveState();
+      closeModal('seatEditorModal');
+      renderAll();
+    }
+
+    function removeSeat(seatId) {
+      state.players = state.players.filter(p => p.id !== seatId);
+      Object.keys(state.availability).forEach(d => delete state.availability[d][seatId]);
+      Object.keys(state.depAssignments).forEach(evId => delete state.depAssignments[evId][seatId]);
+      saveState();
+      renderAll();
+      showToast('Position removed');
+    }
+
+    function openDepPoolModal(depId = null) {
+      if (depId) {
+        const dep = state.depPool.find(d => d.id === depId);
+        if (!dep) return;
+        document.getElementById('depPoolModalHeading').textContent = 'Edit Friend of Middleton Band Dep';
+        document.getElementById('editPoolDepId').value = dep.id;
+        document.getElementById('poolDepNameInput').value = dep.name;
+        document.getElementById('poolDepInstInput').value = dep.instrument;
+        document.getElementById('poolDepPhoneInput').value = dep.phone || '';
+        document.getElementById('poolDepEmailInput').value = dep.email || '';
+        document.getElementById('poolDepContactInput').value = dep.contact || '';
+      } else {
+        document.getElementById('depPoolModalHeading').textContent = 'Add Friend of Middleton Band Dep';
+        document.getElementById('editPoolDepId').value = '';
+        document.getElementById('poolDepNameInput').value = '';
+        document.getElementById('poolDepInstInput').value = '';
+        document.getElementById('poolDepPhoneInput').value = '';
+        document.getElementById('poolDepEmailInput').value = '';
+        document.getElementById('poolDepContactInput').value = '';
+      }
+      openModal('depPoolModal');
+    }
+
+    function saveDepPoolForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editPoolDepId').value;
+      const name = document.getElementById('poolDepNameInput').value.trim();
+      const instrument = document.getElementById('poolDepInstInput').value.trim();
+      const phone = document.getElementById('poolDepPhoneInput').value.trim();
+      const email = document.getElementById('poolDepEmailInput').value.trim();
+      const contact = document.getElementById('poolDepContactInput').value.trim();
+
+      if (editId) {
+        const dep = state.depPool.find(d => d.id === editId);
+        if (dep) {
+          dep.name = name;
+          dep.instrument = instrument;
+          dep.phone = phone;
+          dep.email = email;
+          dep.contact = contact;
+        }
+        showToast('Friend of Middleton Band dep updated');
+      } else {
+        state.depPool.push({
+          id: 'dep-' + Date.now(),
+          name,
+          instrument,
+          phone,
+          email,
+          contact
+        });
+        showToast('Added to Friends of Middleton Band Deps');
+      }
+
+      saveState();
+      closeModal('depPoolModal');
+      renderRosterAndPool();
+    }
+
+    function removePoolDep(depId) {
+      state.depPool = state.depPool.filter(d => d.id !== depId);
+      saveState();
+      renderRosterAndPool();
+      showToast('Removed from Friends of Middleton Band Deps');
+    }
+
+    // ==================== BULK RECORD PLAYER TIME AWAY ====================
+    function openBulkAwayModal() {
+      const playerSelect = document.getElementById('bulkPlayerSelect');
+      const namedSeats = state.players.filter(p => !isSeatVacant(p));
+
+      playerSelect.innerHTML = namedSeats.length === 0
+        ? `<option value="">Add player names in Positions &amp; Roster first</option>`
+        : namedSeats.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.chair)})</option>`).join('');
+
+      document.getElementById('bulkStatusSelect').value = 'away';
+      document.getElementById('bulkNoteInput').value = '';
+      document.getElementById('bulkCustomDateInput').value = '';
+
+      const sortedEvents = [...state.events].sort((a, b) => a.date.localeCompare(b.date));
+      const checklistEl = document.getElementById('bulkDatesChecklist');
+      checklistEl.innerHTML = sortedEvents.length === 0
+        ? `<div class="p-3 text-xs text-zinc-500">No diary events yet — use Custom Date below.</div>`
+        : sortedEvents.map(ev => `
+            <label class="flex items-center gap-2.5 p-2.5 text-xs hover:bg-white cursor-pointer">
+              <input type="checkbox" value="${ev.date}" class="bulk-date-cb rounded text-rose-600 focus:ring-rose-500" />
+              <span class="font-bold text-zinc-800">${formatDateUK(ev.date)}</span>
+              <span class="text-zinc-600 truncate">${escapeHtml(ev.title)}</span>
+            </label>
+          `).join('');
+
+      openModal('bulkAwayModal');
+    }
+
+    function saveBulkAway() {
+      const seatId = document.getElementById('bulkPlayerSelect').value;
+      const seat = state.players.find(p => p.id === seatId && !isSeatVacant(p));
+      if (!seat) {
+        showToast('Please select a player first');
+        return;
+      }
+
+      const status = document.getElementById('bulkStatusSelect').value;
+      const note = document.getElementById('bulkNoteInput').value.trim();
+      const dates = Array.from(document.querySelectorAll('.bulk-date-cb:checked')).map(cb => cb.value);
+      const customDate = document.getElementById('bulkCustomDateInput').value;
+      if (customDate && !dates.includes(customDate)) dates.push(customDate);
+
+      if (dates.length === 0) {
+        showToast('Tick at least one event or pick a custom date');
+        return;
+      }
+
+      dates.forEach(d => {
+        if (!state.availability[d]) state.availability[d] = {};
+        if (status === 'available' && !note) {
+          delete state.availability[d][seat.id];
+        } else {
+          state.availability[d][seat.id] = { status, note };
+        }
+      });
+
+      saveState();
+      closeModal('bulkAwayModal');
+      renderAll();
+      showToast(`Updated ${dates.length} date(s) for ${seat.name}`);
+    }
+
+    // ==================== BACKUP & CLEAR TOOLS ====================
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `middleton-band-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          state = normalizeState(parsed);
+          saveState();
+          renderAll();
+          showToast('Middleton Band backup restored');
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmClearAllAvailability() {
+      state.availability = {};
+      state.depAssignments = {};
+      state.depOutreach = {};
+      saveState();
+      renderAll();
+      showToast('All availability records, outreach logs, and dep allocations cleared');
+    }
+
+    function confirmClearAllPlayerNames() {
+      state.players.forEach(p => {
+        p.name = '';
+        p.phone = '';
+        p.email = '';
+      });
+      saveState();
+      renderAll();
+      showToast('All positions set to Vacant — Not Available');
+    }
+
+    function renderAll() {
+      applyPortalUI();
+      if (activePortal === 'member') {
+        renderMemberPortal();
+        return;
+      }
+      renderDiary();
+      renderFormation();
+      renderJobsAndDeps();
+      renderRosterAndPool();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
